@@ -5,12 +5,13 @@ import { formatTime } from "../components/batch/BatchCard";
 import AssignStudentsModal from "../components/batch/AssignStudentsModal";
 import AttendanceSheet from "../components/batch/AttendanceSheet";
 import BatchMaterialsSection from "../components/batch/BatchMaterialsSection";
+import BatchTestsSection from "../components/tests/BatchTestsSection";
 
 export default function BatchDetails() {
   const { batchId } = useParams();
   const navigate = useNavigate();
   const [isAssignOpen, setIsAssignOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("students"); // "students" | "attendance" | "materials"
+  const [activeTab, setActiveTab] = useState("students"); // "students" | "attendance" | "materials" | "tests"
 
   const { data: batch, isLoading, error } = useBatchDetail(batchId);
   const { mutate: removeStudent } = useRemoveStudentFromBatch(batchId);
@@ -24,6 +25,7 @@ export default function BatchDetails() {
     { id: "students", label: `Students (${batch.students.length})` },
     { id: "attendance", label: "Attendance" },
     { id: "materials", label: "Study Materials" },
+    { id: "tests", label: "Tests" },
   ];
 
   return (
@@ -43,7 +45,7 @@ export default function BatchDetails() {
             🕒 {formatTime(batch.start_time)} – {formatTime(batch.end_time)}
             {batch.days_of_week?.length > 0 && (
               <span className="ml-2 text-gray-400">
-                • {batch.days_of_week.join(", ")}
+                - {batch.days_of_week.join(", ")}
               </span>
             )}
           </p>
@@ -76,11 +78,13 @@ export default function BatchDetails() {
       </div>
 
       {/* Tab Content */}
-      {activeTab === "attendance" ? (
-        <AttendanceSheet batch={batch} />
-      ) : activeTab === "materials" ? (
-        <BatchMaterialsSection batch={batch} />
-      ) : (
+      {activeTab === "attendance" && <AttendanceSheet batch={batch} />}
+
+      {activeTab === "materials" && <BatchMaterialsSection batch={batch} />}
+
+      {activeTab === "tests" && <BatchTestsSection batch={batch} />}
+
+      {activeTab === "students" && (
         <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-400">
@@ -90,8 +94,8 @@ export default function BatchDetails() {
 
           {batch.students.length === 0 ? (
             <div className="rounded-lg border-2 border-dashed border-gray-100 py-10 text-center text-sm text-gray-500">
-              No students assigned to this batch yet. Click "+ Assign Students"
-              to add them.
+              No students assigned to this batch yet. Click &quot;+ Assign
+              Students&quot; to add them.
             </div>
           ) : (
             <div className="divide-y divide-gray-100">

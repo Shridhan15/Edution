@@ -1216,3 +1216,308 @@ and air density as we go higher above
 {"questions":[{"section":"Section A","question_order":1,"question_type":"MCQ","question_text":"Which gas constitutes the largest percentage of Earth's atmosphere?","options":["Nitrogen","Oxygen","Argon","Carbon Dioxide"],"correct_answer":"Nitrogen","explanation":"Nitrogen makes up about 78% of the atmosphere, the highest of all gases.","marking_scheme":null,"marks":1.0,"topic_tag":"Composition of the Atmosphere","source_material_id":"bf964be5-308f-45cb-ad92-92b76db8824b"},{"section":"Section A","question_order":2,"question_type":"MCQ","question_text":"In which atmospheric layer do most commercial aeroplanes operate?","options":["Troposphere","Stratosphere","Mesosphere","Exosphere"],"correct_answer":"Troposphere","explanation":"The troposphere contains the bulk of the air mass and provides the lift needed for aircraft.","marking_scheme":null,"marks":1.0,"topic_tag":"Structure of the Atmosphere","source_material_id":"bf964be5-308f-45cb-ad92-92b76db8824b"},{"section":"Section B","question_order":1,"question_type":"SHORT_ANSWER","question_text":"Explain why we do not feel the pressure of the atmosphere on our bodies.","options":null,"correct_answer":"We do not feel atmospheric pressure because the pressure acts equally on all sides of our body, and our internal body pressure balances the external atmospheric pressure, resulting in no net sensation.","explanation":null,"marking_scheme":[{"point":"State that atmospheric pressure acts on all sides of the body","marks":1},{"point":"Mention that internal body pressure equals external atmospheric pressure","marks":1},{"point":"Conclude that the balanced pressures produce no net feeling","marks":1}],"marks":3.0,"topic_tag":"Atmospheric Pressure","source_material_id":"bf964be5-308f-45cb-ad92-92b76db8824b"}]}
 
 ================================================================================
+================================================================================
+TIME          : 2026-11-29 14:19:22
+SOURCE        : test_ai_service.generate_test_paper (batch_id=a776586b-73c4-4d6d-b7d8-a492d9b7e1f1)
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 6975.0 ms (6.97 s)
+TOKENS        : input=2700 | output=3000 | total=5700
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are an experienced school and coaching-center exam setter.
+Create an offline, printable question paper and teacher's answer key strictly grounded in <study_context>.
+
+Rules:
+1. Grounding: Use ONLY facts, formulas, and concepts present in <study_context>. Do not introduce out-of-syllabus content.
+2. Exact Counts: Match the exact section names, question types, question counts, and marks specified in <blueprint>.
+3. Zero Overlap: Never test the same fact or problem in both an objective question (MCQ/True-False) and a subjective question.
+4. MCQs: Provide exactly 4 distinct options with plausible distractors. Avoid "All of the above". Include a 1-line explanation.
+5. Subjective (SHORT_ANSWER / LONG_ANSWER): Provide a clear model answer AND a step-wise marking_scheme whose step marks sum EXACTLY to the question's total marks.
+6. Attribution: Copy the exact `material_id` UUID from the chunk header into `source_material_id` and set a concise `topic_tag`.
+
+
+[USER QUERY / PROMPT]
+<blueprint>
+Class Level: General
+Overall Difficulty: MEDIUM
+Sections:
+- Section A: 5 × MCQ (1.0 marks each)
+- Section B: 3 × SHORT_ANSWER (3.0 marks each)
+</blueprint>
+
+<teacher_instructions>
+While making the question paper, ensure that no repetition of question is made
+</teacher_instructions>
+
+<study_context>
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=RESPIRATION]
+Life Processes
+87
+5.3 RESPIR
+5.3 RESPIR
+5.3 RESPIR
+5.3 RESPIR
+5.3 RESPIRATION
+TION
+TION
+TION
+TION
+Activity 5.4
+Activity 5.4
+Activity 5.4
+Activity 5.4
+Activity 5.4
+n
+Take some freshly prepared lime
+water in a test tube.
+n
+Blow air through this lime water.
+n
+Note how long it takes for the lime
+water to turn milky.
+n
+Use a syringe or pichkari to pass air
+through some fresh lime water
+taken in another test tube (Fig. 5.7).
+n
+Note how long it takes for this lime
+water to turn milky.
+n
+What does this tell us about the
+amount of carbon dioxide in the air
+that we breathe out?
+1.
+What are the differences between autotrophic nutrition and heterotrophic
+nutrition?
+2.
+Where do plants get each of the raw materials required for photosynthesis?
+3.
+What is the role of the acid in our stomach?
+4.
+What is the function of digestive enzymes?
+5.
+How is the small intestine designed to absorb digested food?
+Tube
+Test tube containing
+lime water
+Lime
+water
+Rubber
+tube
+(a)
+(b)
+Pichkari
+Q
+U
+E
+S
+T
+I
+O
+N
+S
+?
+Activity 5.5
+Activity 5.5
+Activity 5.5
+Activity 5.5
+Activity 5.5
+n
+Take some fruit juice or sugar solution and add some yeast to
+this. Take this mixture in a test tube fitted with a one-holed cork.
+n
+Fit the cork with a bent glass tube. Dip the free end of the glass
+tube into a test tube containing freshly prepared lime water.
+n
+What change is observed in the lime water and how long does it
+take for this change to occur?
+n
+What does this tell us about the products of fermentation?
+We have discussed n
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=TRANSPORT]
+Life Processes
+91
+5.4 TR
+5.4 TR
+5.4 TR
+5.4 TR
+5.4 TRANSPORT
+ANSPORT
+ANSPORT
+ANSPORT
+ANSPORTATION
+TION
+TION
+TION
+TION
+5.4.1 Transportation in Human Beings
+Do You Know?
+n
+If the alveolar surface were spread out, it would cover about 80 m2. How much
+do you think the surface area of your body is? Consider how efficient exchange
+of gases becomes because of the large surface available for the exchange to take
+place.
+n
+If diffusion were to move oxygen in our body, it is estimated that it would take 3
+years for a molecule of oxygen to get to our toes from our lungs. Aren’t you glad
+that we have haemoglobin?
+Q
+U
+E
+S
+T
+I
+O
+N
+S
+?
+1.
+What advantage over an aquatic organism does a terrestrial organism
+have with regard to obtaining oxygen for respiration?
+2.
+What are the different ways in which glucose is oxidised to provide
+energy in various organisms?
+3.
+How is oxygen and carbon dioxide transported in human beings?
+4.
+How are the lungs designed in human beings to maximise the area for
+exchange of gases?
+Activity 5.7
+Activity 5.7
+Activity 5.7
+Activity 5.7
+Activity 5.7
+n
+Visit a health centre in your locality and find out what is the
+normal range of haemoglobin content in human beings.
+n
+Is it the same for children and adults?
+n
+Is there any difference in the haemoglobin levels for men and
+women?
+n
+Visit a veterinary clinic in your locality. Find out what is the normal
+range of haemoglobin content in an animal like the buffalo
+or cow.
+n
+Is this content different in calves, male and female
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=RESPIRATION]
+Life Processes
+99
+n
+During the process of respiration, organic compounds such as glucose are broken
+down to provide energy in the form of ATP. ATP is used to provide energy for other
+reactions in the cell.
+n
+Respiration may be aerobic or anaerobic. Aerobic respiration makes more energy
+available to the organism.
+n
+In human beings, the transport of materials such as oxygen, carbon dioxide, food
+and excretory products is a function of the circulatory system. The circulatory
+system consists of the heart, blood and blood vessels.
+n
+In highly differentiated plants, transport of water, minerals, food and other materials
+is a function of the vascular tissue which consists of xylem and phloem.
+n
+In human beings, excretory products in the form of soluble nitrogen compounds
+are removed by the nephrons in the kidneys.
+n
+Plants use a variety of techniques to get rid of waste material. For example, waste
+material may be stored in the cell-vacuoles or as gum and resin, removed in the
+falling leaves, or excreted into the surrounding soil.
+E
+X
+E
+R
+C
+I
+S
+E
+S
+1.
+The kidneys in human beings are a part of the system for
+(a)
+nutrition.
+(c)
+excretion.
+(b)
+respiration.
+(d)
+transportation.
+2.
+The xylem in plants are responsible for
+(a)
+transport of water.
+(c)
+transport of amino acids.
+(b)
+transport of food.
+(d)
+transport of oxygen.
+3.
+The autotrophic mode of nutrition requires
+(a)
+carbon dioxide and water.
+(c)
+sunlight.
+(b)
+chlorophyll.
+(d)
+all of the above.
+4.
+The breakdown of pyruvate to give carb
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=TRANSPORT]
+Life Processes
+85
+Activity 5.3
+Activity 5.3
+Activity 5.3
+Activity 5.3
+Activity 5.3
+n
+Take 1 mL starch solution (1%) in two test tubes (A and B).
+n
+Add 1 mL saliva to test tube A and leave both test tubes undisturbed
+for 20-30 minutes.
+n
+Now add a few drops of dilute iodine solution to the test tubes.
+n
+In which test tube do you observe a colour change?
+n
+What does this indicate about the presence or absence of starch
+in the two test tubes?
+n
+What does this tell us about the action of saliva on starch?
+We eat various types of food which has to pass through the same
+digestive tract. Naturally the food has to be processed to generate
+particles which are small and of the same texture. This is achieved by
+crushing the food with our teeth. Since the lining of the canal is soft, the
+food is also wetted to make its passage smooth. When we eat something
+we like, our mouth ‘waters’. This is actually not only water, but a fluid
+called saliva secreted by the salivary glands. Another aspect of the food
+we ingest is its complex nature. If it is to be absorbed from the alimentary
+canal, it has to be broken into smaller molecules. This is done with the
+help of biological catalysts called
+enzymes. The saliva contains an
+enzyme called salivary amylase that
+breaks down starch which is a complex
+molecule to give simple sugar. The food
+is mixed thoroughly with saliva and
+moved around the mouth while
+chewing by the muscular tongue.
+It is necessary to move the food in
+a regulated manner along the d
+
+</study_context>
+
+[RESPONSE]
+{"questions":[{"section":"Section A","question_order":1,"question_type":"MCQ","question_text":"Which organ in humans is primarily responsible for excretion of soluble nitrogen compounds?","options":["Heart","Kidneys","Lungs","Stomach"],"correct_answer":"Kidneys","explanation":"Kidneys remove nitrogenous waste via nephrons.","marking_scheme":null,"marks":1,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":2,"question_type":"MCQ","question_text":"What is the main function of xylem in plants?","options":["Transport of water","Transport of food","Transport of amino acids","Transport of oxygen"],"correct_answer":"Transport of water","explanation":"Xylem conducts water and minerals from roots upward.","marking_scheme":null,"marks":1,"topic_tag":"TRANSPORT","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":3,"question_type":"MCQ","question_text":"Autotrophic nutrition requires which of the following components?","options":["Carbon dioxide only","Water only","Sunlight only","Carbon dioxide, water, sunlight and chlorophyll"],"correct_answer":"Carbon dioxide, water, sunlight and chlorophyll","explanation":"All these are needed for photosynthesis in autotrophs.","marking_scheme":null,"marks":1,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":4,"question_type":"MCQ","question_text":"Why would diffusion alone be insufficient to supply oxygen to distant body parts?","options":["Diffusion is too rapid","Diffusion would take years","Diffusion requires haemoglobin","Diffusion occurs only in lungs"],"correct_answer":"Diffusion would take years","explanation":"Estimates show diffusion would need about 3 years for O₂ to reach the toes.","marking_scheme":null,"marks":1,"topic_tag":"TRANSPORT","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":5,"question_type":"MCQ","question_text":"In the lime water experiment, the solution turns milky due to the presence of which gas?","options":["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],"correct_answer":"Carbon dioxide","explanation":"CO₂ reacts with calcium hydroxide forming calcium carbonate, giving a milky appearance.","marking_scheme":null,"marks":1,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section B","question_order":1,"question_type":"SHORT_ANSWER","question_text":"Explain why aerobic respiration yields more ATP than anaerobic respiration.","options":null,"correct_answer":"Aerobic respiration occurs in the presence of oxygen and involves complete oxidation of glucose through glycolysis, the Krebs cycle and the electron‑transport chain, producing about 38 ATP. Anaerobic respiration lacks oxygen, stops after glycolysis and yields only 2 ATP.","explanation":"Aerobic uses O₂ and oxidative phosphorylation, giving far more ATP than the limited glycolysis of anaerobic respiration.","marking_scheme":[{"point":"State that aerobic respiration occurs in presence of O₂ and involves complete oxidation of glucose","marks":1},{"point":"Mention the electron‑transport chain/oxidative phosphorylation as the major ATP‑producing stage","marks":1},{"point":"Compare ATP yields (≈38 ATP vs 2 ATP)","marks":1}],"marks":3,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section B","question_order":2,"question_type":"SHORT_ANSWER","question_text":"Describe the role of haemoglobin in the transport of oxygen in human blood.","options":null,"correct_answer":"Haemoglobin is a protein in red blood cells containing four heme groups, each capable of binding one O₂ molecule. It picks up O₂ in the lungs, carries it through the bloodstream, and releases it in tissues where the oxygen pressure is lower, thus facilitating efficient transport of oxygen.","explanation":"Haemoglobin binds O₂ in lungs and releases it in tissues, acting as the main O₂ carrier.","marking_scheme":[{"point":"Identify haemoglobin as a protein in red blood cells with four heme groups","marks":1},{"point":"Explain that it binds O₂ in the lungs","marks":1},{"point":"Explain that it releases O₂ in tissues, transporting it through the blood","marks":1}],"marks":3,"topic_tag":"TRANSPORT","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section B","question_order":3,"question_type":"SHORT_ANSWER","question_text":"Explain how the structure of alveoli maximizes the efficiency of gas exchange.","options":null,"correct_answer":"Alveoli are tiny sac‑like structures that together provide a total surface area of about 80 m². Their walls are only one cell thick and are moist, allowing rapid diffusion. Each alveolus is surrounded by a dense network of capillaries, keeping the blood very close to the air space, which together ensure maximal gas exchange efficiency.","explanation":"Large surface area, thin moist walls, and close capillary network make alveoli ideal for gas exchange.","marking_scheme":[{"point":"State the large total surface area (~80 m²) of alveoli","marks":1},{"point":"Mention the thin, moist walls that facilitate diffusion","marks":1},{"point":"Describe the close capillary network surrounding alveoli","marks":1}],"marks":3,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"}]}
+
+================================================================================
