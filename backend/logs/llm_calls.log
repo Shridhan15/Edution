@@ -1521,3 +1521,535 @@ a regulated manner along the d
 {"questions":[{"section":"Section A","question_order":1,"question_type":"MCQ","question_text":"Which organ in humans is primarily responsible for excretion of soluble nitrogen compounds?","options":["Heart","Kidneys","Lungs","Stomach"],"correct_answer":"Kidneys","explanation":"Kidneys remove nitrogenous waste via nephrons.","marking_scheme":null,"marks":1,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":2,"question_type":"MCQ","question_text":"What is the main function of xylem in plants?","options":["Transport of water","Transport of food","Transport of amino acids","Transport of oxygen"],"correct_answer":"Transport of water","explanation":"Xylem conducts water and minerals from roots upward.","marking_scheme":null,"marks":1,"topic_tag":"TRANSPORT","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":3,"question_type":"MCQ","question_text":"Autotrophic nutrition requires which of the following components?","options":["Carbon dioxide only","Water only","Sunlight only","Carbon dioxide, water, sunlight and chlorophyll"],"correct_answer":"Carbon dioxide, water, sunlight and chlorophyll","explanation":"All these are needed for photosynthesis in autotrophs.","marking_scheme":null,"marks":1,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":4,"question_type":"MCQ","question_text":"Why would diffusion alone be insufficient to supply oxygen to distant body parts?","options":["Diffusion is too rapid","Diffusion would take years","Diffusion requires haemoglobin","Diffusion occurs only in lungs"],"correct_answer":"Diffusion would take years","explanation":"Estimates show diffusion would need about 3 years for O₂ to reach the toes.","marking_scheme":null,"marks":1,"topic_tag":"TRANSPORT","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section A","question_order":5,"question_type":"MCQ","question_text":"In the lime water experiment, the solution turns milky due to the presence of which gas?","options":["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],"correct_answer":"Carbon dioxide","explanation":"CO₂ reacts with calcium hydroxide forming calcium carbonate, giving a milky appearance.","marking_scheme":null,"marks":1,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section B","question_order":1,"question_type":"SHORT_ANSWER","question_text":"Explain why aerobic respiration yields more ATP than anaerobic respiration.","options":null,"correct_answer":"Aerobic respiration occurs in the presence of oxygen and involves complete oxidation of glucose through glycolysis, the Krebs cycle and the electron‑transport chain, producing about 38 ATP. Anaerobic respiration lacks oxygen, stops after glycolysis and yields only 2 ATP.","explanation":"Aerobic uses O₂ and oxidative phosphorylation, giving far more ATP than the limited glycolysis of anaerobic respiration.","marking_scheme":[{"point":"State that aerobic respiration occurs in presence of O₂ and involves complete oxidation of glucose","marks":1},{"point":"Mention the electron‑transport chain/oxidative phosphorylation as the major ATP‑producing stage","marks":1},{"point":"Compare ATP yields (≈38 ATP vs 2 ATP)","marks":1}],"marks":3,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section B","question_order":2,"question_type":"SHORT_ANSWER","question_text":"Describe the role of haemoglobin in the transport of oxygen in human blood.","options":null,"correct_answer":"Haemoglobin is a protein in red blood cells containing four heme groups, each capable of binding one O₂ molecule. It picks up O₂ in the lungs, carries it through the bloodstream, and releases it in tissues where the oxygen pressure is lower, thus facilitating efficient transport of oxygen.","explanation":"Haemoglobin binds O₂ in lungs and releases it in tissues, acting as the main O₂ carrier.","marking_scheme":[{"point":"Identify haemoglobin as a protein in red blood cells with four heme groups","marks":1},{"point":"Explain that it binds O₂ in the lungs","marks":1},{"point":"Explain that it releases O₂ in tissues, transporting it through the blood","marks":1}],"marks":3,"topic_tag":"TRANSPORT","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"},{"section":"Section B","question_order":3,"question_type":"SHORT_ANSWER","question_text":"Explain how the structure of alveoli maximizes the efficiency of gas exchange.","options":null,"correct_answer":"Alveoli are tiny sac‑like structures that together provide a total surface area of about 80 m². Their walls are only one cell thick and are moist, allowing rapid diffusion. Each alveolus is surrounded by a dense network of capillaries, keeping the blood very close to the air space, which together ensure maximal gas exchange efficiency.","explanation":"Large surface area, thin moist walls, and close capillary network make alveoli ideal for gas exchange.","marking_scheme":[{"point":"State the large total surface area (~80 m²) of alveoli","marks":1},{"point":"Mention the thin, moist walls that facilitate diffusion","marks":1},{"point":"Describe the close capillary network surrounding alveoli","marks":1}],"marks":3,"topic_tag":"RESPIRATION","source_material_id":"20505425-19be-461a-abc7-477f1889a3dc"}]}
 
 ================================================================================
+================================================================================
+TIME          : 2026-12-01 15:45:53
+SOURCE        : test_ai_service.revise_question (test_id=99a8b416-ffcb-4207-bffc-833d0ba5d082, question_id=dcf17184-da97-41b1-959f-fc1734b0372a)
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 2603.4 ms (2.60 s)
+TOKENS        : input=2205 | output=876 | total=3081
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are an experienced school and coaching-center exam setter.
+Create an offline, printable question paper and teacher's answer key strictly grounded in <study_context>.
+
+Rules:
+1. Grounding: Use ONLY facts, formulas, and concepts present in <study_context>. Do not introduce out-of-syllabus content.
+2. Exact Counts: Match the exact section names, question types, question counts, and marks specified in <blueprint>.
+3. Zero Overlap: Never test the same fact or problem in both an objective question (MCQ/True-False) and a subjective question.
+4. MCQs: Provide exactly 4 distinct options with plausible distractors. Avoid "All of the above". Include a 1-line explanation.
+5. Subjective (SHORT_ANSWER / LONG_ANSWER): Provide a clear model answer AND a step-wise marking_scheme whose step marks sum EXACTLY to the question's total marks.
+6. Attribution: Copy the exact `material_id` UUID from the chunk header into `source_material_id` and set a concise `topic_tag`.
+
+
+[USER QUERY / PROMPT]
+Revise ONLY the target question below according to the teacher's instruction.
+Keep the same section, question_order, question_type, and marks unless the teacher explicitly asks to change them.
+Do NOT duplicate any question listed in <other_questions>.
+
+<target_question>
+{
+  "section": "Section A",
+  "question_order": 3,
+  "question_type": "MCQ",
+  "question_text": "Autotrophic nutrition requires which of the following components?",
+  "options": [
+    "Carbon dioxide only",
+    "Water only",
+    "Sunlight only",
+    "Carbon dioxide, water, sunlight and chlorophyll"
+  ],
+  "correct_answer": "Carbon dioxide, water, sunlight and chlorophyll",
+  "explanation": "All these are needed for photosynthesis in autotrophs.",
+  "marking_scheme": null,
+  "marks": 1.0,
+  "topic_tag": "RESPIRATION"
+}
+</target_question>
+
+<teacher_instruction>
+option d is indirectly meaning All of the above, be smart
+</teacher_instruction>
+
+<other_questions>
+- [Section A Q1] Which organ in humans is primarily responsible for excretion of soluble nitrogen compounds?
+- [Section A Q2] What is the main function of xylem in plants?
+- [Section A Q4] Why would diffusion alone be insufficient to supply oxygen to distant body parts?
+- [Section A Q5] In the lime water experiment, the solution turns milky due to the presence of which gas?
+- [Section B Q1] Explain why aerobic respiration yields more ATP than anaerobic respiration.
+- [Section B Q2] Describe the role of haemoglobin in the transport of oxygen in human blood.
+- [Section B Q3] Explain how the structure of alveoli maximizes the efficiency of gas exchange.
+</other_questions>
+
+<study_context>
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=RESPIRATION]
+ate linkage in ATP is broken using water, the energy equivalent to
+30.5 kJ/mol is released.
+Think of how a battery can provide energy for many different kinds of uses. It can be
+used to obtain mechanical energy, light energy, electrical energy and so on. Similarly,
+ATP can be used in the cells for the contraction of muscles, protein synthesis,
+conduction of nervous impulses and many other activities.
+Since the aerobic respiration pathway depends on oxygen, aerobic
+organisms need to ensure that there is sufficient intake of oxygen. We
+have seen that plants exchange gases through stomata, and the large
+inter-cellular spaces ensure that all cells are in contact with air. Carbon
+dioxide and oxygen are exchanged by diffusion here. They can go into
+More to Know!
+Reprint 2026-27
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=RESPIRATION]
+Life Processes
+99
+n
+During the process of respiration, organic compounds such as glucose are broken
+down to provide energy in the form of ATP. ATP is used to provide energy for other
+reactions in the cell.
+n
+Respiration may be aerobic or anaerobic. Aerobic respiration makes more energy
+available to the organism.
+n
+In human beings, the transport of materials such as oxygen, carbon dioxide, food
+and excretory products is a function of the circulatory system. The circulatory
+system consists of the heart, blood and blood vessels.
+n
+In highly differentiated plants, transport of water, minerals, food and other materials
+is a function of the vascular tissue which consists of xylem and phloem.
+n
+In human beings, excretory products in the form of soluble nitrogen compounds
+are removed by the nephrons in the kidneys.
+n
+Plants use a variety of techniques to get rid of waste material. For example, waste
+material may be stored in the cell-vacuoles or as gum and resin, removed in the
+falling leaves, or excreted into the surrounding soil.
+E
+X
+E
+R
+C
+I
+S
+E
+S
+1.
+The kidneys in human beings are a part of the system for
+(a)
+nutrition.
+(c)
+excretion.
+(b)
+respiration.
+(d)
+transportation.
+2.
+The xylem in plants are responsible for
+(a)
+transport of water.
+(c)
+transport of amino acids.
+(b)
+transport of food.
+(d)
+transport of oxygen.
+3.
+The autotrophic mode of nutrition requires
+(a)
+carbon dioxide and water.
+(c)
+sunlight.
+(b)
+chlorophyll.
+(d)
+all of the above.
+4.
+The breakdown of pyruvate to give carb
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=RESPIRATION]
+he rate of breathing in aquatic
+organisms is much faster than that seen in terrestrial organisms.
+Fishes take in water through their mouths and force it past the
+gills where the dissolved oxygen is taken up by blood.
+Terrestrial organisms use the oxygen in the atmosphere for
+respiration. This oxygen is absorbed by different organs in
+different animals. All these organs have a structure that increases
+the surface area which is in contact with the oxygen-rich
+atmosphere. Since the exchange of oxygen and carbon dioxide
+has to take place across this surface, this surface is very fine
+and delicate. In order to protect this surface, it is usually placed
+within the body, so there have to be passages that will take air
+to this area. In addition, there is a mechanism for moving the air
+in and out of this area where the oxygen is absorbed.
+In human beings (Fig. 5.9), air is taken into the body through
+the nostrils. The air passing through the nostrils is filtered by
+fine hairs that line the passage. The passage is also lined with
+mucus which helps in this process. From here, the air passes
+through the throat and into the lungs. Rings of cartilage are
+present in the throat. These ensure that the air-passage does
+not collapse.
+Using tobacco directly or
+any product of tobacco in
+the form of cigar, cigarettes,
+bidis, hookah, gutkha, etc.,
+is harmful. Use of tobacco
+most commonly affects the
+tongue, lungs, heart and
+liver. Smokeless tobacco is
+also a major risk factor for
+heart attacks, str
+
+</study_context>
+
+[RESPONSE]
+{
+  "section": "Section A",
+  "question_order": 3,
+  "question_type": "MCQ",
+  "question_text": "Autotrophic nutrition requires which of the following components?",
+  "options": [
+    "Carbon dioxide, water, sunlight and chlorophyll",
+    "Carbon dioxide only",
+    "Water only",
+    "Sunlight only"
+  ],
+  "correct_answer": "Carbon dioxide, water, sunlight and chlorophyll",
+  "explanation": "All four are essential for photosynthesis in autotrophs.",
+  "marking_scheme": null,
+  "marks": 1.0,
+  "topic_tag": "AUTOTROPHIC NUTRITION",
+  "source_material_id": "20505425-19be-461a-abc7-477f1889a3dc"
+}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-01 15:47:15
+SOURCE        : test_ai_service.revise_question (test_id=99a8b416-ffcb-4207-bffc-833d0ba5d082, question_id=dcf17184-da97-41b1-959f-fc1734b0372a)
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 1955.0 ms (1.96 s)
+TOKENS        : input=2233 | output=670 | total=2903
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are an experienced school and coaching-center exam setter.
+Create an offline, printable question paper and teacher's answer key strictly grounded in <study_context>.
+
+Rules:
+1. Grounding: Use ONLY facts, formulas, and concepts present in <study_context>. Do not introduce out-of-syllabus content.
+2. Exact Counts: Match the exact section names, question types, question counts, and marks specified in <blueprint>.
+3. Zero Overlap: Never test the same fact or problem in both an objective question (MCQ/True-False) and a subjective question.
+4. MCQs: Provide exactly 4 distinct options with plausible distractors. Avoid "All of the above". Include a 1-line explanation.
+5. Subjective (SHORT_ANSWER / LONG_ANSWER): Provide a clear model answer AND a step-wise marking_scheme whose step marks sum EXACTLY to the question's total marks.
+6. Attribution: Copy the exact `material_id` UUID from the chunk header into `source_material_id` and set a concise `topic_tag`.
+
+
+[USER QUERY / PROMPT]
+Revise ONLY the target question below according to the teacher's instruction.
+Keep the same section, question_order, question_type, and marks unless the teacher explicitly asks to change them.
+Do NOT duplicate any question listed in <other_questions>.
+
+<target_question>
+{
+  "section": "Section A",
+  "question_order": 3,
+  "question_type": "MCQ",
+  "question_text": "Autotrophic nutrition requires which of the following components?",
+  "options": [
+    "Carbon dioxide, water, sunlight and chlorophyll",
+    "Carbon dioxide only",
+    "Water only",
+    "Sunlight only"
+  ],
+  "correct_answer": "Carbon dioxide, water, sunlight and chlorophyll",
+  "explanation": "All four are essential for photosynthesis in autotrophs.",
+  "marking_scheme": null,
+  "marks": 1.0,
+  "topic_tag": "AUTOTROPHIC NUTRITION"
+}
+</target_question>
+
+<teacher_instruction>
+do not include any option which feels obvious answer, here a is abovious answer
+</teacher_instruction>
+
+<other_questions>
+- [Section A Q1] Which organ in humans is primarily responsible for excretion of soluble nitrogen compounds?
+- [Section A Q2] What is the main function of xylem in plants?
+- [Section A Q4] Why would diffusion alone be insufficient to supply oxygen to distant body parts?
+- [Section A Q5] In the lime water experiment, the solution turns milky due to the presence of which gas?
+- [Section B Q1] Explain why aerobic respiration yields more ATP than anaerobic respiration.
+- [Section B Q2] Describe the role of haemoglobin in the transport of oxygen in human blood.
+- [Section B Q3] Explain how the structure of alveoli maximizes the efficiency of gas exchange.
+</other_questions>
+
+<study_context>
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=AUTOTROPHIC NUTRITION]
+dioxide and water. These organisms, the autotrophs, include green
+plants and some bacteria. Other organisms utilise complex substances.
+These complex substances have to be broken down into simpler ones
+before they can be used for the upkeep and growth of the body. To
+achieve this, organisms use bio-catalysts called enzymes. Thus, the
+heterotrophs survival depends directly or indirectly on autotrophs.
+Heterotrophic organisms include animals and fungi.
+5.2.1 Autotrophic Nutrition
+Carbon and energy requirements of the autotrophic organism are
+fulfilled by photosynthesis. It is the process by which autotrophs take
+in substances from the outside and convert them into stored forms of
+energy. This material is taken in the form of carbon dioxide and water
+which is converted into carbohydrates in the presence of sunlight and
+chlorophyll. Carbohydrates are utilised for providing energy to the plant.
+We will study how this takes place in the next section. The carbohydrates
+which are not used immediately are stored in the form of starch, which
+serves as the internal energy reserve to be used as and when required
+by the plant. A somewhat similar situation is seen in us where some of
+the energy derived from the food we eat is stored in our body in the form
+of glycogen.
+Reprint 2026-27
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=AUTOTROPHIC NUTRITION]
+Science
+84
+taken up in the form of inorganic nitrates or nitrites. Or it is taken up as
+organic compounds which have been prepared by bacteria from
+atmospheric nitrogen.
+5.2.2 Heterotrophic Nutrition
+Each organism is adapted to its environment. The form of nutrition
+differs depending on the type and availability of food material as well
+as how it is obtained by the organism. For example, whether the food
+source is stationary (such as grass) or mobile (such as a deer), would
+allow for differences in how the food is accessed and what is the nutritive
+apparatus used by a cow and a lion. There is a range of strategies by
+which the food is taken in and used by the organism. Some organisms
+break-down the food material outside the body and then absorb it.
+Examples are fungi like bread moulds, yeast and mushrooms. Others
+take in whole material and break it down inside their bodies. What can
+be taken in and broken down depends on the body design and
+functioning. Some other organisms derive nutrition from plants or
+animals without killing them. This parasitic nutritive strategy is used
+by a wide variety of organisms like cuscuta (amar-bel), ticks, lice,
+leeches and tape-worms.
+5.2.3 How do Organisms obtain their Nutrition?
+Since the food and the way it is obtained differ, the digestive system is
+different in various organisms. In single-celled organisms, the food
+may be taken in by the entire surface. But as the complexity of the
+organism increases, different parts become specialised t
+
+---
+[material_id=20505425-19be-461a-abc7-477f1889a3dc | source=NCERT Chapter 5 Life Processes | topic=AUTOTROPHIC NUTRITION]
+ood.
+(d)
+transport of oxygen.
+3.
+The autotrophic mode of nutrition requires
+(a)
+carbon dioxide and water.
+(c)
+sunlight.
+(b)
+chlorophyll.
+(d)
+all of the above.
+4.
+The breakdown of pyruvate to give carbon dioxide, water and energy takes place in
+(a)
+cytoplasm.
+(c)
+chloroplast.
+(b)
+mitochondria.
+(d)
+nucleus.
+5.
+How are fats digested in our bodies? Where does this process take place?
+6.
+What is the role of saliva in the digestion of food?
+7.
+What are the necessary conditions for autotrophic nutrition and what are its by-
+products?
+8.
+What are the differences between aerobic and anaerobic respiration? Name some
+organisms that use the anaerobic mode of respiration.
+9.
+How are the alveoli designed to maximise the exchange of gases?
+10. What would be the consequences of a deficiency of haemoglobin in our bodies?
+11. Describe double circulation of blood in human beings. Why is it necessary?
+12. What are the differences between the transport of materials in xylem and phloem?
+13. Compare the functioning of alveoli in the lungs and nephrons in the kidneys with
+respect to their structure and functioning.
+Reprint 2026-27
+
+</study_context>
+
+[RESPONSE]
+{
+  "section": "Section A",
+  "question_order": 3,
+  "question_type": "MCQ",
+  "question_text": "Autotrophic nutrition requires which of the following components?",
+  "options": [
+    "Carbon dioxide, water, sunlight and chlorophyll",
+    "Carbon dioxide, water and sunlight",
+    "Water, sunlight and chlorophyll",
+    "Carbon dioxide, sunlight and chlorophyll"
+  ],
+  "correct_answer": "Carbon dioxide, water, sunlight and chlorophyll",
+  "explanation": "All four are essential for photosynthesis in autotrophs.",
+  "marking_scheme": null,
+  "marks": 1.0,
+  "topic_tag": "AUTOTROPHIC NUTRITION",
+  "source_material_id": "20505425-19be-461a-abc7-477f1889a3dc"
+}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-01 15:58:47
+SOURCE        : test_ai_service.revise_question (test_id=99a8b416-ffcb-4207-bffc-833d0ba5d082, question_id=6a2a364e-290d-49b4-bf4c-2c306ec51c68)
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 1509.8 ms (1.51 s)
+TOKENS        : input=1080 | output=319 | total=1399
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You revise a single exam question based on teacher instructions using ONLY <context>.
+Rules:
+- Keep the same question type and marks unless explicitly told to change them.
+- MCQs: 4 distinct options, 1-line explanation, marking_scheme=null.
+- Subjective: concise model answer + step-wise marking_scheme summing exactly to marks, options=null.
+- Do not repeat any question in <avoid>.
+
+[USER QUERY / PROMPT]
+Type: MCQ
+<current>{"question_text":"Which organ in humans is primarily responsible for excretion of soluble nitrogen compounds?","options":["Heart","Kidneys","Lungs","Stomach"],"correct_answer":"Kidneys","explanation":"Kidneys remove nitrogenous waste via nephrons.","marks":1.0,"topic_tag":"RESPIRATION"}</current>
+<instruction>Use tough and confusing options</instruction>
+<avoid>
+- In the lime water experiment, the solution turns milky due to the presence of wh
+- Explain why aerobic respiration yields more ATP than anaerobic respiration.
+- Explain how the structure of alveoli maximizes the efficiency of gas exchange.
+</avoid>
+<context>
+Life Processes
+99
+n
+During the process of respiration, organic compounds such as glucose are broken
+down to provide energy in the form of ATP. ATP is used to provide energy for other
+reactions in the cell.
+n
+Respiration may be aerobic or anaerobic. Aerobic respiration makes more energy
+available to the organism.
+n
+In human beings, the transport of materials such as oxygen, carbon dioxide, food
+and excretory products is a function of the circulatory system. The circulatory
+system consists of the heart, blood and blood vessels.
+n
+In highly differentiated plants, transport of water, minerals, food and other materials
+is a function of the vascular tissue which consists of xylem and phloem.
+n
+In human beings, excretory products in the form of soluble nitrogen compounds
+are removed by the nephrons in the kidneys.
+n
+Plants use a variety of techniques to get rid of waste material. For example, waste
+material may be stored in the cell-vacuoles or as gum and resin, removed in the
+falling leaves, or excreted into the surrounding soil.
+E
+X
+E
+R
+C
+I
+S
+E
+S
+1.
+The kidneys in human beings are a part of the system for
+(a)
+nutrition.
+(c)
+excretion.
+(b)
+respiration.
+(d)
+transportation.
+2.
+The xylem in plants are responsible for
+(a)
+transport of water.
+(c)
+transport of amino acids.
+(b)
+transport of food.
+(d)
+transport of oxygen.
+3.
+The autotrophic mode of nutrition requires
+(a)
+carbon dioxide and water.
+(c)
+sunlight.
+(b)
+chlorophyll.
+(d)
+all of the above.
+4.
+The breakdown of pyruvate to give carb
+</context>
+
+[RESPONSE]
+{"question_text":"Which organ in humans is primarily responsible for excretion of soluble nitrogen compounds?","options":["Kidneys","Liver","Lungs","Skin"],"correct_answer":"Kidneys","explanation":"Kidneys remove nitrogenous waste via nephrons.","marking_scheme":null,"marks":1.0,"topic_tag":"RESPIRATION"}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-01 16:04:13
+SOURCE        : test_ai_service.revise_question (test_id=99a8b416-ffcb-4207-bffc-833d0ba5d082, question_id=376d6229-cf62-4abd-9fc1-16890eaca838)
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 1917.0 ms (1.92 s)
+TOKENS        : input=1164 | output=595 | total=1759
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You revise a single exam question based on teacher instructions using ONLY <context>.
+Rules:
+- Keep the same question type and marks unless explicitly told to change them.
+- MCQs: 4 distinct options, 1-line explanation, marking_scheme=null.
+- Subjective: concise model answer + step-wise marking_scheme summing exactly to marks, options=null.
+- Do not repeat any question in <avoid>.
+
+[USER QUERY / PROMPT]
+Type: SHORT_ANSWER
+<current>{"question_text":"Explain how the structure of alveoli maximizes the efficiency of gas exchange.","correct_answer":"Alveoli are tiny sac\u2011like structures that together provide a total surface area of about 80\u202fm\u00b2. Their walls are only one cell thick and are moist, allowing rapid diffusion. Each alveolus is surrounded by a dense network of capillaries, keeping the blood very close to the air space, which together ensure maximal gas exchange efficiency.","explanation":"Large surface area, thin moist walls, and close capillary network make alveoli ideal for gas exchange.","marking_scheme":[{"marks":1.0,"point":"State the large total surface area (~80\u202fm\u00b2) of alveoli"},{"marks":1.0,"point":"Mention the thin, moist walls that facilitate diffusion"},{"marks":1.0,"point":"Describe the close capillary network surrounding alveoli"}],"marks":3.0,"topic_tag":"RESPIRATION"}</current>
+<instruction>make it little more complex</instruction>
+<avoid>
+- Which organ in humans is primarily responsible for excretion of soluble nitrogen
+- In the lime water experiment, the solution turns milky due to the presence of wh
+- Explain why aerobic respiration yields more ATP than anaerobic respiration.
+</avoid>
+<context>
+eactions in the
+body are necessary. Oxidising-reducing reactions are some of the most
+common chemical means to break-down molecules. For this, many
+organisms use oxygen sourced from outside the body. The process
+of acquiring oxygen from outside the body, and to use it in the process
+of break-down of food sources for cellular needs, is what we call
+respiration.
+In the case of a single-celled organism, no specific organs for taking
+in food, exchange of gases or removal of wastes may be needed because
+the entire surface of the organism is in contact with the environment.
+But what happens when the body size of the organism increases and
+the body design becomes more complex? In multi-cellular organisms,
+all the cells may not be in direct contact with the surrounding
+environment. Thus, simple diffusion will not meet the requirements of
+all the cells.
+We have seen previously how, in multi-cellular organisms, various
+body parts have specialised in the functions they perform. We are familiar
+with the idea of these specialised tissues, and with their organisation in
+the body of the organism. It is therefore not surprising that the uptake
+of food and of oxygen will also be the function of specialised tissues.
+However, this poses a problem, since the food and oxygen are now taken
+up at one place in the body of the organisms, while all parts of the body
+need them. This situation creates a need for a transportation system for
+carrying food and oxygen from one place to another in the body.
+</context>
+
+[RESPONSE]
+{"question_text":"Explain how the structural features of alveoli maximize the efficiency of gas exchange, including any adaptations that enhance this process.","options":null,"correct_answer":"Alveoli are tiny sac‑like structures that together provide a total surface area of about 80 µm². Their walls are only one cell thick, moist, and lined with surfactant that reduces surface tension, preventing collapse. Each alveolus is surrounded by a dense capillary network, keeping blood in close proximity to the air space, and the elastic walls facilitate rapid ventilation, all of which together ensure maximal gas‑exchange efficiency.","explanation":null,"marking_scheme":[{"point":"State the large total surface area (~80 µm²) of alveoli","marks":0.75},{"point":"Mention the thin, moist walls that facilitate diffusion","marks":0.75},{"point":"Describe the close capillary network surrounding alveoli","marks":0.75},{"point":"Explain the role of surfactant and elastic walls in maintaining alveolar stability and ventilation","marks":0.75}],"marks":3.0,"topic_tag":"RESPIRATION"}
+
+================================================================================

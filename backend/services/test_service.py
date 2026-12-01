@@ -290,34 +290,26 @@ async def revise_question_with_ai(
     )
     chunks = []
     if mat_id:
-        mat = await db.get(models.Material, mat_id)
         query_text = f"{target.topic_tag or ''} {instruction}".strip()
         matches = await query_pinecone_fn(
             query_text=query_text,
             material_id=str(mat_id),
-            top_k=4,
+            top_k=2,  # 2 targeted chunks are enough for 1 question
         )
-        chunks = [
-            {
-                "id": m.get("id"),
-                "material_id": str(mat_id),
-                "title": mat.title if mat else "Material",
-                "topic": target.topic_tag or "General",
-                "text": m.get("text", ""),
-            }
-            for m in matches
-        ]
+        chunks = [{"text": m.get("text", "")} for m in matches]
 
-    other_questions = [
-        f"[{q.section} Q{q.question_order}] {q.question_text}"
+    # Only include short stems from the same topic (or same material if untagged)
+    same_topic_stems = [
+        q.question_text[:80].replace("\n", " ")
         for q in test.questions
         if q.id != question_id
+        and (
+            (target.topic_tag and q.topic_tag == target.topic_tag)
+            or (not target.topic_tag and q.source_material_id == target.source_material_id)
+        )
     ]
 
     current_q_dict = {
-        "section": target.section,
-        "question_order": target.question_order,
-        "question_type": target.question_type,
         "question_text": target.question_text,
         "options": target.options,
         "correct_answer": target.correct_answer,
@@ -330,9 +322,10 @@ async def revise_question_with_ai(
     revised = await test_ai_service.revise_single_question(
         test_id=str(test_id),
         question_id=str(question_id),
+        question_type=target.question_type,
         current_question=current_q_dict,
         teacher_instruction=instruction,
-        other_questions_summary=other_questions,
+        same_topic_stems=same_topic_stems,
         chunks=chunks,
     )
 
@@ -353,6 +346,7 @@ async def revise_question_with_ai(
     await db.commit()
     await db.refresh(target)
     return target
+
 
 
 # ---------------------------------------------------------------------------

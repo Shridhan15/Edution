@@ -2,12 +2,15 @@ import asyncio
 import json
 from typing import List, Optional
 from pydantic import BaseModel, Field
+import os
+
+REVISION_MODEL = os.getenv("GROQ_REVISION_MODEL", "openai/gpt-oss-120b")
 
 from services.llm_service import call_llm
 
 # Token budget guards (~4 chars ≈ 1 token)
 MAX_CONTEXT_CHARS_FULL_PAPER = 16000   # ~4,000 tokens
-MAX_CONTEXT_CHARS_SINGLE_REV = 4800    # ~1,200 tokens
+MAX_CONTEXT_CHARS_SINGLE_REV = 2000
 
 
 # ---------------------------------------------------------------------------
@@ -45,6 +48,35 @@ class AIGeneratedQuestion(BaseModel):
 
 class AIGeneratedPaper(BaseModel):
     questions: List[AIGeneratedQuestion]
+
+
+
+
+class AIRevisedQuestion(BaseModel):
+    """Only the editable fields — backend already owns section, order, type, and material_id."""
+    question_text: str = Field(..., description="The revised exam question")
+    options: Optional[List[str]] = Field(
+        None, description="4 options for MCQ, otherwise null"
+    )
+    correct_answer: str = Field(..., description="Correct option or concise model answer")
+    explanation: Optional[str] = Field(
+        None, description="1-line rationale for MCQ/True-False, else null"
+    )
+    marking_scheme: Optional[List[AIMarkingStep]] = Field(
+        None, description="Step-wise rubric summing to marks for subjective, else null"
+    )
+    marks: float = Field(..., description="Total marks for this question")
+    topic_tag: str = Field(..., description="Concise topic name")
+
+
+QUESTION_REVISER_SYSTEM_PROMPT = """You revise a single exam question based on teacher instructions using ONLY <context>.
+Rules:
+- Keep the same question type and marks unless explicitly told to change them.
+- MCQs: 4 distinct options, 1-line explanation, marking_scheme=null.
+- Subjective: concise model answer + step-wise marking_scheme summing exactly to marks, options=null.
+- Do not repeat any question in <avoid>."""
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -161,40 +193,44 @@ async def revise_single_question(
     *,
     test_id: str,
     question_id: str,
+    question_type: str,
     current_question: dict,
     teacher_instruction: str,
-    other_questions_summary: List[str],
+    same_topic_stems: List[str],
     chunks: List[dict],
-) -> AIGeneratedQuestion:
-    context_text = build_context_from_chunks(chunks, MAX_CONTEXT_CHARS_SINGLE_REV)
-    existing_block = "\n".join(f"- {q}" for q in other_questions_summary[:25])
+) -> AIRevisedQuestion:
+    # Plain text chunks (no material_id/source header overhead needed for revision)
+    context_parts, total_chars = [], 0
+    for c in chunks:
+        txt = c.get("text", "").strip()
+        if not txt or total_chars + len(txt) > MAX_CONTEXT_CHARS_SINGLE_REV:
+            break
+        context_parts.append(txt)
+        total_chars += len(txt)
+    context_text = "\n---\n".join(context_parts)
 
-    user_prompt = f"""Revise ONLY the target question below according to the teacher's instruction.
-Keep the same section, question_order, question_type, and marks unless the teacher explicitly asks to change them.
-Do NOT duplicate any question listed in <other_questions>.
+    # Strip null/empty keys & pretty-print whitespace
+    compact_q = json.dumps(
+        {k: v for k, v in current_question.items() if v is not None},
+        separators=(",", ":"),
+    )
+    avoid_block = "\n".join(f"- {s}" for s in same_topic_stems[:8])
 
-<target_question>
-{json.dumps(current_question, indent=2)}
-</target_question>
-
-<teacher_instruction>
-{teacher_instruction}
-</teacher_instruction>
-
-<other_questions>
-{existing_block or "None"}
-</other_questions>
-
-<study_context>
-{context_text}
-</study_context>"""
+    user_prompt = (
+        f"Type: {question_type}\n"
+        f"<current>{compact_q}</current>\n"
+        f"<instruction>{teacher_instruction}</instruction>\n"
+        + (f"<avoid>\n{avoid_block}\n</avoid>\n" if avoid_block else "")
+        + f"<context>\n{context_text}\n</context>"
+    )
 
     raw_json = await asyncio.to_thread(
         call_llm,
         source=f"test_ai_service.revise_question (test_id={test_id}, question_id={question_id})",
-        system_prompt=EXAM_SETTER_SYSTEM_PROMPT,
+        model=REVISION_MODEL,
+        system_prompt=QUESTION_REVISER_SYSTEM_PROMPT,
         user_prompt=user_prompt,
         temperature=0.35,
-        response_schema=_strict_schema("revised_test_question", AIGeneratedQuestion),
+        response_schema=_strict_schema("revised_test_question", AIRevisedQuestion),
     )
-    return AIGeneratedQuestion.model_validate_json(raw_json)
+    return AIRevisedQuestion.model_validate_json(raw_json)

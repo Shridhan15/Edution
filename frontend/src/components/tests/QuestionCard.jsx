@@ -90,7 +90,7 @@ export default function QuestionCard({
   };
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 print:border-0 print:p-0 print:py-2">
+    <div className="rounded-xl border border-gray-200 bg-white p-4 print:break-inside-avoid print:border-0 print:p-0 print:py-2">
       {/* Top Row: Q# + Text + Marks */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTestDetail, usePublishTest } from "../../hooks/useTests";
 import QuestionCard from "./QuestionCard";
+import { createPortal } from "react-dom";
 
 export default function TestPaperModal({ testId, batchId, onClose }) {
   const [showAnswerKey, setShowAnswerKey] = useState(false);
@@ -42,7 +43,7 @@ export default function TestPaperModal({ testId, batchId, onClose }) {
     }
   };
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 print:static print:bg-white print:p-0">
       <div className="flex max-h-[92vh] w-full max-w-3xl flex-col rounded-2xl bg-white shadow-xl print:max-h-none print:max-w-none print:shadow-none">
         {/* Top Controls Bar (hidden on print) */}
@@ -167,6 +168,7 @@ export default function TestPaperModal({ testId, batchId, onClose }) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
