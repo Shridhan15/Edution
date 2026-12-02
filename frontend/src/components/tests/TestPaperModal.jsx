@@ -3,7 +3,12 @@ import { useTestDetail, usePublishTest } from "../../hooks/useTests";
 import QuestionCard from "./QuestionCard";
 import { createPortal } from "react-dom";
 
-export default function TestPaperModal({ testId, batchId, onClose }) {
+export default function TestPaperModal({
+  testId,
+  batchId,
+  batchName,
+  onClose,
+}) {
   const [showAnswerKey, setShowAnswerKey] = useState(false);
 
   const { data: test, isLoading, error } = useTestDetail(testId);
@@ -126,6 +131,11 @@ export default function TestPaperModal({ testId, batchId, onClose }) {
                 <h1 className="text-xl font-bold text-gray-900">
                   {test.title}
                 </h1>
+                {batchName && (
+                  <p className="mt-0.5 text-xs font-semibold text-gray-600">
+                    Batch: {batchName}
+                  </p>
+                )}
                 {showAnswerKey && (
                   <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-emerald-700">
                     Teacher&apos;s Answer Key &amp; Marking Scheme

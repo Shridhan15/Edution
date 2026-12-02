@@ -2053,3 +2053,341 @@ carrying food and oxygen from one place to another in the body.
 {"question_text":"Explain how the structural features of alveoli maximize the efficiency of gas exchange, including any adaptations that enhance this process.","options":null,"correct_answer":"Alveoli are tiny sac‑like structures that together provide a total surface area of about 80 µm². Their walls are only one cell thick, moist, and lined with surfactant that reduces surface tension, preventing collapse. Each alveolus is surrounded by a dense capillary network, keeping blood in close proximity to the air space, and the elastic walls facilitate rapid ventilation, all of which together ensure maximal gas‑exchange efficiency.","explanation":null,"marking_scheme":[{"point":"State the large total surface area (~80 µm²) of alveoli","marks":0.75},{"point":"Mention the thin, moist walls that facilitate diffusion","marks":0.75},{"point":"Describe the close capillary network surrounding alveoli","marks":0.75},{"point":"Explain the role of surfactant and elastic walls in maintaining alveolar stability and ventilation","marks":0.75}],"marks":3.0,"topic_tag":"RESPIRATION"}
 
 ================================================================================
+================================================================================
+TIME          : 2026-12-02 22:35:45
+SOURCE        : test_ai_service.generate_test_paper (batch_id=a776586b-73c4-4d6d-b7d8-a492d9b7e1f1)
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 5179.8 ms (5.18 s)
+TOKENS        : input=2478 | output=1937 | total=4415
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are an experienced school and coaching-center exam setter.
+Create an offline, printable question paper and teacher's answer key strictly grounded in <study_context>.
+
+Rules:
+1. Grounding: Use ONLY facts, formulas, and concepts present in <study_context>. Do not introduce out-of-syllabus content.
+2. Exact Counts: Match the exact section names, question types, question counts, and marks specified in <blueprint>.
+3. Zero Overlap: Never test the same fact or problem in both an objective question (MCQ/True-False) and a subjective question.
+4. MCQs: Provide exactly 4 distinct options with plausible distractors. Avoid "All of the above". Include a 1-line explanation.
+5. Subjective (SHORT_ANSWER / LONG_ANSWER): Provide a clear model answer AND a step-wise marking_scheme whose step marks sum EXACTLY to the question's total marks.
+6. Attribution: Copy the exact `material_id` UUID from the chunk header into `source_material_id` and set a concise `topic_tag`.
+
+
+[USER QUERY / PROMPT]
+<blueprint>
+Class Level: General
+Overall Difficulty: HARD
+Sections:
+- Section A: 4 × MCQ (1.0 marks each)
+- Section B: 2 × SHORT_ANSWER (3.0 marks each)
+</blueprint>
+
+<teacher_instructions>
+Keep the options diffrent and not easy to eliminate
+</teacher_instructions>
+
+<study_context>
+[material_id=bf964be5-308f-45cb-ad92-92b76db8824b | source=NCERT Chapter 3: Atmosphere and Climate | topic=Composition and Structure of the Atmosphere]
+40
+Understanding Society: 
+India and Beyond 
+Grade 9 – Part 1 
+Composition and Structure of  
+the Atmosphere
+Composition of the Atmosphere
+The Earth’s atmosphere is composed of a mixture of various gases. 
+Nitrogen and oxygen are the two primary and most abundant 
+gases that are essential to life on the Earth. Carbon dioxide, argon, 
+helium, neon, krypton, xenon, ozone, and hydrogen are some other 
+gases present in the atmosphere, but are found in lesser quantities. 
+Besides these, the atmosphere also consists of water vapour and 
+tiny dust particles. The amount of water vapour in the atmosphere 
+varies, but it generally ranges from 0.1 per cent to 0.4 per cent. It 
+plays a significant role in cloud formation and precipitation. The 
+composition of the atmosphere also varies with altitude. 
+Nitrogen 78%
+Oxygen 
+21%
+Others 0.03%
+Carbon Dioxide 0.04%
+Argon 0.93%
+Fig. 3.2. Composition of the atmosphere 
+LET’S RECALL
+How is nitrogen useful for plants? Remember that you learnt  
+this in the chapter ‘The Invisible Living World: Beyond Our  
+Naked Eyes’, in your Grade 8 Science textbook.
+Structure of the Atmosphere
+The atmosphere has a layered structure. These layers are defined 
+on the basis of changes in temperature and density with increasing 
+altitude. The density of air is highest near the Earth’s surface and
+
+---
+[material_id=bf964be5-308f-45cb-ad92-92b76db8824b | source=NCERT Chapter 3: Atmosphere and Climate | topic=Climate Change]
+57
+3 – Atmosphere 
+and Climate
+	
+Æ
+Climate change is the long-term change in weather caused 
+mainly by human activities like burning fuels and cutting trees, 
+which leads to global warming and extreme weather conditions. 
+	
+Æ
+We can reduce our carbon footprint by saving energy, using 
+renewable sources, planting trees, and living in more eco-
+friendly ways.
+Questions and activities 
+1.	
+What is atmosphere? Explain its composition with the help of 
+a pie diagram.
+2.	
+Draw a labelled diagram of the structure of atmosphere.
+3.	
+Which are the four main seasons of India?
+4.	
+Why do you not feel the pressure of the atmosphere?
+5.	
+In which layer of the atmosphere do aeroplanes fly and why?
+6.	
+Distinguish between the following:
+a.	 The troposphere and stratosphere
+b.	 The south-west monsoon and north-east monsoon
+7.	
+Do it yourself:  Table 3.3  shows the average monthly temperatures 
+and rainfall amounts for 10 representative stations. Study these 
+figures on your own and convert them into ‘temperature and 
+rainfall’ graphs. The visual representations will help you grasp 
+their similarities and differences at a glance. One such graph 
+(Fig. 3.14) is already prepared for you. See if you can arrive at 
+some broad generalisations about our diverse climatic conditions. 
+7.1. 	Now look at Table 3.3 again. Re-arrange the 10 stations 
+according to their distance from the equator. 
+7.2 	 Find out:
+a.	 Two stations with the most extreme climate.
+b.	 Two stations influenced by retreating mon
+
+---
+[material_id=bf964be5-308f-45cb-ad92-92b76db8824b | source=NCERT Chapter 3: Atmosphere and Climate | topic=Climate Change]
+53
+3 – Atmosphere 
+and Climate
+Climate Change
+One of the most urgent challenges that the Earth is facing today is 
+climate change. It refers to long-term changes in weather patterns, 
+such as temperature, rainfall, and wind, caused mainly by human 
+activities, including the burning of fossil fuels, deforestation, and 
+industrial pollution that releases gases like carbon dioxide into the 
+atmosphere. These actions increase greenhouse gases such as carbon 
+dioxide, methane, nitrous oxide, water vapour in the atmosphere, 
+trapping heat and raising global temperatures. As a result, we are 
+witnessing more frequent floods, droughts, melting of glaciers, 
+rising sea levels, and loss of biodiversity. Climate change not only 
+threatens ecosystems but also impacts human health, agriculture, 
+and livelihoods. You may recall that you have read about ‘climate 
+change’ in your grade 8 Science textbook. What actions can be 
+taken to reduce such changes? It also has great impact on almost all 
+sections of the population including women and children. Tackling 
+this issue requires collective efforts—reducing carbon footprints, 
+using renewable energy, protecting forests, and adopting sustainable 
+lifestyles. Every small step counts, and every human being plays a 
+vital role in shaping a healthier and greener future.
+LET’S EXPLORE 
+My Carbon Footprint 
+Step 1: My Daily Habits
+Tick the options that best describe you.
+A.	
+Transport
+	
+I usually walk/use a cycle. (Low impact)
+	
+I use public tran
+
+---
+[material_id=bf964be5-308f-45cb-ad92-92b76db8824b | source=NCERT Chapter 3: Atmosphere and Climate | topic=Composition and Structure of the Atmosphere]
+Atmosphere and  
+Climate
+Chapter 3
+1.	
+What is the composition of the atmosphere?
+2. 
+How do the different layers of the atmosphere affect the planet Earth?
+3.	
+What is the mechanism of monsoon?
+4.	
+How can we reduce our carbon footprint?
+The Big Questions
+What do you see when you look up in the sky? You might see the 
+floating clouds, the sunshine, and feel a breeze as well. All of these 
+are a result of a blanket of air surrounding the Earth, called the 
+atmosphere. It is pulled down around the Earth by gravity, and 
+is a mixture of gases in various proportions, vital for the survival 
+of all living beings on the Earth. The atmosphere shields us from 
+the harmful radiation coming from the Sun, including ultraviolet 
+radiation. It regulates the Earth’s temperature by trapping some of 
+the Sun’s energy and prevents it from escaping back into space. The 
+atmosphere is a key component of the Earth’s weather and climate 
+systems, influencing factors such as temperature, humidity, and 
+air pressure.
+THINK ABOUT IT
+ 
+ 
+ 
+ 
+ 
+Can you imagine what would happen if there were no atmosphere? 
+Discuss your thoughts with your friends and teachers.
+Gravity:  
+Gravity is a 
+fundamental 
+physical force 
+of attraction 
+between 
+objects that 
+have mass or 
+energy such as 
+the Sun and the 
+Earth. The force 
+of attraction 
+that the Earth’s 
+mass exerts on 
+the objects that 
+are on or close 
+to its surface is 
+referred to as 
+Earth’s gravity.
+Fig. 3.1
+
+</study_context>
+
+[RESPONSE]
+{
+  "questions": [
+    {
+      "section": "Section A",
+      "question_order": 1,
+      "question_type": "MCQ",
+      "question_text": "What is the approximate percentage of nitrogen in the Earth's atmosphere?",
+      "options": [
+        "78%",
+        "21%",
+        "0.04%",
+        "0.93%"
+      ],
+      "correct_answer": "78%",
+      "explanation": "Nitrogen constitutes about 78% of the atmospheric gases.",
+      "marking_scheme": null,
+      "marks": 1,
+      "topic_tag": "Composition and Structure of the Atmosphere",
+      "source_material_id": "bf964be5-308f-45cb-ad92-92b76db8824b"
+    },
+    {
+      "section": "Section A",
+      "question_order": 2,
+      "question_type": "MCQ",
+      "question_text": "Which gas is present in the atmosphere at about 0.04%?",
+      "options": [
+        "Oxygen",
+        "Argon",
+        "Carbon Dioxide",
+        "Neon"
+      ],
+      "correct_answer": "Carbon Dioxide",
+      "explanation": "Carbon dioxide makes up roughly 0.04% of the atmospheric composition.",
+      "marking_scheme": null,
+      "marks": 1,
+      "topic_tag": "Composition and Structure of the Atmosphere",
+      "source_material_id": "bf964be5-308f-45cb-ad92-92b76db8824b"
+    },
+    {
+      "section": "Section A",
+      "question_order": 3,
+      "question_type": "MCQ",
+      "question_text": "Which layer of the atmosphere has the highest air density?",
+      "options": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "correct_answer": "Troposphere",
+      "explanation": "Air density is greatest near the Earth's surface, which lies in the troposphere.",
+      "marking_scheme": null,
+      "marks": 1,
+      "topic_tag": "Composition and Structure of the Atmosphere",
+      "source_material_id": "bf964be5-308f-45cb-ad92-92b76db8824b"
+    },
+    {
+      "section": "Section A",
+      "question_order": 4,
+      "question_type": "MCQ",
+      "question_text": "Which of the following is NOT listed as a greenhouse gas in the study context?",
+      "options": [
+        "Methane",
+        "Nitrogen",
+        "Water vapour",
+        "Carbon Dioxide"
+      ],
+      "correct_answer": "Nitrogen",
+      "explanation": "Nitrogen is abundant but not mentioned as a greenhouse gas in the passage.",
+      "marking_scheme": null,
+      "marks": 1,
+      "topic_tag": "Climate Change",
+      "source_material_id": "bf964be5-308f-45cb-ad92-92b76db8824b"
+    },
+    {
+      "section": "Section B",
+      "question_order": 5,
+      "question_type": "SHORT_ANSWER",
+      "question_text": "Explain why we do not feel the atmospheric pressure on the Earth's surface.",
+      "options": null,
+      "correct_answer": "Atmospheric pressure acts equally on all surfaces of the body, and the internal pressure of fluids in our body balances it, so we do not perceive it as a force.",
+      "explanation": null,
+      "marking_scheme": [
+        {
+          "point": "States that pressure acts equally in all directions",
+          "marks": 1
+        },
+        {
+          "point": "Mentions internal body pressure balances external pressure",
+          "marks": 1
+        },
+        {
+          "point": "Concludes that the balanced forces make the pressure unnoticeable",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "topic_tag": "Composition and Structure of the Atmosphere",
+      "source_material_id": "bf964be5-308f-45cb-ad92-92b76db8824b"
+    },
+    {
+      "section": "Section B",
+      "question_order": 6,
+      "question_type": "SHORT_ANSWER",
+      "question_text": "List two human activities mentioned in the passage that contribute to climate change.",
+      "options": null,
+      "correct_answer": "Burning of fossil fuels and deforestation (also industrial pollution is mentioned).",
+      "explanation": null,
+      "marking_scheme": [
+        {
+          "point": "Identifies burning of fossil fuels",
+          "marks": 1
+        },
+        {
+          "point": "Identifies deforestation",
+          "marks": 1
+        },
+        {
+          "point": "Mentions industrial pollution as an additional activity (optional for full credit)",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "topic_tag": "Climate Change",
+      "source_material_id": "bf964be5-308f-45cb-ad92-92b76db8824b"
+    }
+  ]
+}
+
+================================================================================

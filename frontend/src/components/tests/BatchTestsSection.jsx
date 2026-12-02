@@ -146,6 +146,7 @@ export default function BatchTestsSection({ batch }) {
       <TestPaperModal
         testId={activePaperTestId}
         batchId={batch.id}
+        batchName={batch.name}
         onClose={() => setActivePaperTestId(null)}
       />
       {/* Step 4: <TestMarksModal test={activeMarksTest} batchId={batch.id} onClose={() => setActiveMarksTest(null)} /> */}
