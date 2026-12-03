@@ -88,3 +88,13 @@ async def save_results(
 async def delete_test(test_id: UUID, db: AsyncSession = Depends(get_db)):
     await test_service.delete_test(db, test_id)
     return {"status": "deleted"}
+
+@router.get(
+    "/student/{student_id}",
+    response_model=list[schemas.StudentTestResultResponse],
+)
+async def get_student_tests(
+    student_id: UUID,
+    db: AsyncSession = Depends(get_db),
+):
+    return await test_service.get_student_test_results(db, student_id)

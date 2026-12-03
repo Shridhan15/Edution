@@ -87,3 +87,7 @@ export async function deleteTest(testId) {
     return handleResponse(res);
 }
 
+export async function fetchStudentTestResults(studentId) {
+    const res = await fetch(`${API_BASE}/api/tests/student/${studentId}`);
+    return handleResponse(res);
+}

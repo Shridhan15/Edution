@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useStudentAttendance } from "../../hooks/useAttendance";
+import StudentTestsSection from "../tests/StudentTestsSection";
 
 const BADGE_STYLES = {
   PRESENT: "bg-green-100 text-green-700",
@@ -8,6 +9,7 @@ const BADGE_STYLES = {
 };
 
 export default function StudentTimeline({ studentId, batches = [] }) {
+  const [activeTab, setActiveTab] = useState("attendance"); // "attendance" | "tests"
   const { data, isLoading, error } = useStudentAttendance(studentId);
 
   const batchMap = useMemo(
@@ -17,24 +19,54 @@ export default function StudentTimeline({ studentId, batches = [] }) {
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-400">
             Academic Timeline
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
-            Auto-populated from Tests & Attendance
+            Auto-populated from Tests &amp; Attendance
           </p>
         </div>
 
-        {data?.total_days > 0 && (
-          <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
-            {data.attendance_percentage}% Attended
-          </span>
-        )}
+        <div className="flex items-center gap-3">
+          {activeTab === "attendance" && data?.total_days > 0 && (
+            <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
+              {data.attendance_percentage}% Attended
+            </span>
+          )}
+
+          {/* Tab Switcher */}
+          <div className="inline-flex rounded-lg bg-gray-100 p-1 text-xs font-medium">
+            <button
+              type="button"
+              onClick={() => setActiveTab("attendance")}
+              className={`rounded-md px-3 py-1 transition-colors ${
+                activeTab === "attendance"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              Attendance
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("tests")}
+              className={`rounded-md px-3 py-1 transition-colors ${
+                activeTab === "tests"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              Tests
+            </button>
+          </div>
+        </div>
       </div>
 
-      {isLoading ? (
+      {activeTab === "tests" ? (
+        <StudentTestsSection studentId={studentId} embedded />
+      ) : isLoading ? (
         <div className="py-10 text-center text-sm text-gray-400">
           Loading attendance history...
         </div>
@@ -45,11 +77,10 @@ export default function StudentTimeline({ studentId, batches = [] }) {
       ) : !data || data.total_days === 0 ? (
         <div className="text-center py-12 border-2 border-dashed border-gray-100 rounded-lg">
           <p className="text-gray-500 text-sm font-medium">
-            No academic events recorded yet.
+            No attendance events recorded yet.
           </p>
           <p className="text-gray-400 text-xs mt-1">
-            Attendance logs, test scores, and AI evaluations will appear here
-            chronologically.
+            Attendance logs for this student will appear here chronologically.
           </p>
         </div>
       ) : (

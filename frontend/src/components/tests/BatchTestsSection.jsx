@@ -3,7 +3,7 @@ import { useBatchTests, useDeleteTest } from "../../hooks/useTests";
 import ScheduleTestModal from "./ScheduleTestModal";
 // Step 3 & 4 modals will plug in here:
 import TestPaperModal from "./TestPaperModal";
-// import TestMarksModal from "./TestMarksModal";
+import TestMarksModal from "./TestMarksModal";
 
 const STATUS_STYLES = {
   DRAFT: "bg-amber-50 text-amber-700 border-amber-200",
@@ -52,7 +52,6 @@ export default function BatchTestsSection({ batch }) {
           + Schedule Test
         </button>
       </div>
-
       {isLoading ? (
         <p className="py-6 text-sm text-gray-400">Loading tests...</p>
       ) : tests.length === 0 ? (
@@ -132,7 +131,6 @@ export default function BatchTestsSection({ batch }) {
           ))}
         </div>
       )}
-
       <ScheduleTestModal
         isOpen={isScheduleOpen}
         onClose={() => setIsScheduleOpen(false)}
@@ -142,14 +140,17 @@ export default function BatchTestsSection({ batch }) {
           setActivePaperTestId(createdTest.id);
         }}
       />
-
       <TestPaperModal
         testId={activePaperTestId}
         batchId={batch.id}
         batchName={batch.name}
         onClose={() => setActivePaperTestId(null)}
+      />  
+      <TestMarksModal
+        test={activeMarksTest}
+        batchId={batch.id}
+        onClose={() => setActiveMarksTest(null)}
       />
-      {/* Step 4: <TestMarksModal test={activeMarksTest} batchId={batch.id} onClose={() => setActiveMarksTest(null)} /> */}
     </div>
   );
 }

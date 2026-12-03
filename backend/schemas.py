@@ -333,3 +333,18 @@ class TestDetailResponse(BaseModel):
     status: TestStatus
     questions: List[TestQuestionResponse] = Field(default_factory=list)
     created_at: datetime
+
+
+class StudentTestResultResponse(BaseModel):
+    result_id: UUID
+    test_id: UUID
+    test_title: str
+    test_date: Optional[date] = None
+    batch_id: UUID
+    batch_name: str
+    total_marks: float
+    marks_obtained: Optional[float] = None
+    percentage: Optional[float] = None
+    status: str  # "PENDING" | "GRADED" | "ABSENT"
+    remarks: Optional[str] = None
+    graded_at: Optional[datetime] = None

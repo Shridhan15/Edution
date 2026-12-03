@@ -387,7 +387,7 @@ async def get_test_results(db: AsyncSession, test_id: UUID) -> List[dict]:
         select(models.TestResult, models.Student)
         .join(models.Student, models.TestResult.student_id == models.Student.id)
         .where(models.TestResult.test_id == test_id)
-        .order_by(models.Student.name.asc())
+        .order_by(models.Student.full_name.asc())
     )
     rows = (await db.execute(stmt)).all()
     return [
@@ -395,7 +395,7 @@ async def get_test_results(db: AsyncSession, test_id: UUID) -> List[dict]:
             "id": r.id,
             "test_id": r.test_id,
             "student_id": r.student_id,
-            "student_name": s.name,
+            "student_name": s.full_name,
             "marks_obtained": float(r.marks_obtained) if r.marks_obtained is not None else None,
             "status": r.status,
             "remarks": r.remarks,
@@ -444,3 +444,57 @@ async def delete_test(db: AsyncSession, test_id: UUID) -> None:
         raise HTTPException(status_code=404, detail="Test not found")
     await db.delete(test)
     await db.commit()
+
+
+async def get_student_test_results(
+    db: AsyncSession, student_id: UUID
+) -> list[dict]:
+    stmt = (
+        select(
+            models.TestResult,
+            models.Test,
+            models.Batch.name.label("batch_name"),
+        )
+        .join(models.Test, models.Test.id == models.TestResult.test_id)
+        .join(models.Batch, models.Batch.id == models.Test.batch_id)
+        .where(
+            models.TestResult.student_id == student_id,
+            models.Test.status != "DRAFT",
+        )
+        .order_by(
+            models.Test.test_date.desc().nullslast(),
+            models.Test.created_at.desc(),
+        )
+    )
+    rows = (await db.execute(stmt)).all()
+
+    output = []
+    for result, test, batch_name in rows:
+        total = float(test.total_marks or 0)
+        obtained = (
+            float(result.marks_obtained)
+            if result.marks_obtained is not None
+            else None
+        )
+        pct = (
+            round((obtained / total) * 100, 1)
+            if (obtained is not None and total > 0)
+            else None
+        )
+        output.append(
+            {
+                "result_id": result.id,
+                "test_id": test.id,
+                "test_title": test.title,
+                "test_date": test.test_date,
+                "batch_id": test.batch_id,
+                "batch_name": batch_name,
+                "total_marks": total,
+                "marks_obtained": obtained,
+                "percentage": pct,
+                "status": result.status,
+                "remarks": result.remarks,
+                "graded_at": result.graded_at,
+            }
+        )
+    return output

@@ -10,6 +10,7 @@ import {
     fetchTestResults,
     saveTestResults,
     deleteTest,
+    fetchStudentTestResults,
 } from "../api/testsApi.js";
 
 export function useBatchTests(batchId) {
@@ -88,6 +89,7 @@ export function usePublishTest(batchId) {
             queryClient.invalidateQueries({ queryKey: ["testDetail", testId] });
             queryClient.invalidateQueries({ queryKey: ["batchTests", batchId] });
             queryClient.invalidateQueries({ queryKey: ["testResults", testId] });
+            queryClient.invalidateQueries({ queryKey: ["studentTestResults"] });
         },
     });
 }
@@ -107,6 +109,7 @@ export function useSaveTestResults(testId, batchId) {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["testResults", testId] });
             queryClient.invalidateQueries({ queryKey: ["testDetail", testId] });
+            queryClient.invalidateQueries({ queryKey: ["studentTestResults"] });
             if (batchId) {
                 queryClient.invalidateQueries({ queryKey: ["batchTests", batchId] });
             }
@@ -121,5 +124,14 @@ export function useDeleteTest(batchId) {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["batchTests", batchId] });
         },
+    });
+}
+
+
+export function useStudentTestResults(studentId) {
+    return useQuery({
+        queryKey: ["studentTestResults", studentId],
+        queryFn: () => fetchStudentTestResults(studentId),
+        enabled: !!studentId,
     });
 }
