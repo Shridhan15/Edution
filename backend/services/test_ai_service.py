@@ -234,3 +234,44 @@ async def revise_single_question(
         response_schema=_strict_schema("revised_test_question", AIRevisedQuestion),
     )
     return AIRevisedQuestion.model_validate_json(raw_json)
+
+
+
+
+REMEDIAL_CARD_SYSTEM_PROMPT = (
+    "You are a supportive tutor creating a concise remedial study card for a "
+    "student who missed an exam question. Ground your explanation strictly in "
+    "the provided study material. Keep language simple, clear, and actionable."
+)
+
+
+def generate_remedial_card_for_question(
+    question_dict: dict,
+    context_chunks: list[str],
+) -> dict:
+    context_text = "\n\n".join(context_chunks)[:2000] if context_chunks else "No extra material."
+    compact_q = json.dumps(
+        {k: v for k, v in question_dict.items() if v is not None},
+        separators=(",", ":"),
+    )
+
+    user_prompt = (
+        f"<study_material>\n{context_text}\n</study_material>\n\n"
+        f"<missed_question>\n{compact_q}\n</missed_question>\n\n"
+        "Generate a RemedialCard helping a student master this exact concept."
+    )
+
+    raw = call_llm(
+        source="generate_remedial_card",
+        system_prompt=REMEDIAL_CARD_SYSTEM_PROMPT,
+        user_prompt=user_prompt,
+        model=REVISION_MODEL,  # e.g. openai/gpt-oss-20b
+        temperature=0.3,
+        response_schema={
+            "name": "remedial_card",
+            "strict": True,
+            "schema": schemas.RemedialCard.model_json_schema(),
+        },
+    )
+
+    return schemas.RemedialCard.model_validate_json(raw).model_dump()

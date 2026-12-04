@@ -400,6 +400,7 @@ async def get_test_results(db: AsyncSession, test_id: UUID) -> List[dict]:
             "status": r.status,
             "remarks": r.remarks,
             "graded_at": r.graded_at,
+            "missed_question_ids": r.missed_question_ids or []
         }
         for r, s in rows
     ]
@@ -426,16 +427,24 @@ async def update_bulk_marks(
         row.marks_obtained = None if entry.status != "GRADED" else entry.marks_obtained
         row.remarks = entry.remarks
         row.graded_at = now if entry.status in ("GRADED", "ABSENT") else None
+        row.missed_question_ids = (
+            [str(qid) for qid in dict.fromkeys(entry.missed_question_ids)]
+            if entry.status == "GRADED" and entry.missed_question_ids
+            else None
+        )
 
     await db.flush()
 
-    # Flip test to GRADED once no PENDING rows remain
+    # Flip test to GRADED once no PENDING rows remain (or back to PUBLISHED if edited to PENDING)
     all_done = all(r.status in ("GRADED", "ABSENT") for r in existing.values())
     if existing and all_done:
         test.status = "GRADED"
+    elif test.status == "GRADED":
+        test.status = "PUBLISHED"
 
     await db.commit()
     return await get_test_results(db, test_id)
+
 
 
 async def delete_test(db: AsyncSession, test_id: UUID) -> None:
@@ -495,6 +504,119 @@ async def get_student_test_results(
                 "status": result.status,
                 "remarks": result.remarks,
                 "graded_at": result.graded_at,
+                "missed_question_ids": result.missed_question_ids or []
             }
         )
     return output
+
+
+
+
+async def get_or_generate_student_remedial_sheet(
+    db: AsyncSession,
+    test_id: UUID,
+    student_id: UUID,
+    query_chunks_fn,
+) -> dict:
+    # 1. Fetch TestResult + Test + Batch + Student
+    stmt = (
+        select(
+            models.TestResult,
+            models.Test,
+            models.Batch.name.label("batch_name"),
+            models.Student.full_name.label("student_name"),
+        )
+        .join(models.Test, models.Test.id == models.TestResult.test_id)
+        .join(models.Batch, models.Batch.id == models.Test.batch_id)
+        .join(models.Student, models.Student.id == models.TestResult.student_id)
+        .where(
+            models.TestResult.test_id == test_id,
+            models.TestResult.student_id == student_id,
+        )
+    )
+    row = (await db.execute(stmt)).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Test result not found for this student.")
+
+    result, test, batch_name, student_name = row
+    missed_ids = result.missed_question_ids or []
+    if not missed_ids:
+        raise HTTPException(
+            status_code=400,
+            detail="No missed questions recorded for this student yet.",
+        )
+
+    # 2. Fetch only the missed TestQuestion rows (ordered as on the paper)
+    missed_uuids = [UUID(str(qid)) for qid in missed_ids]
+    q_stmt = (
+        select(models.TestQuestion)
+        .where(
+            models.TestQuestion.test_id == test_id,
+            models.TestQuestion.id.in_(missed_uuids),
+        )
+        .order_by(models.TestQuestion.section.asc(), models.TestQuestion.question_order.asc())
+    )
+    questions = (await db.execute(q_stmt)).scalars().all()
+
+    cache_hits = 0
+    newly_generated = 0
+    cards = []
+
+    # 3. Cache-first loop: only call LLM for questions with remedial_card == None
+    for q in questions:
+        if q.remedial_card is not None:
+            cache_hits += 1
+            card_data = q.remedial_card
+        else:
+            newly_generated += 1
+            chunks = []
+            if q.source_material_id:
+                query_text = f"{q.topic_tag or ''} {q.question_text[:120]}".strip()
+                chunks = await query_chunks_fn(
+                    query=query_text,
+                    material_ids=[str(q.source_material_id)],
+                    top_k=2,
+                )
+
+            q_dict = {
+                "question_text": q.question_text,
+                "question_type": q.question_type,
+                "options": q.options,
+                "correct_answer": q.correct_answer,
+                "explanation": q.explanation,
+                "marking_scheme": q.marking_scheme,
+                "topic_tag": q.topic_tag,
+            }
+            card_data = await test_ai_service.generate_remedial_card_for_question(
+                q_dict, chunks
+            )
+            q.remedial_card = card_data  # Cache in DB for all future students
+
+        cards.append(
+            {
+                "question_id": q.id,
+                "section": q.section,
+                "question_order": q.question_order,
+                "question_text": q.question_text,
+                "topic_tag": q.topic_tag,
+                "card": card_data,
+            }
+        )
+
+    if newly_generated > 0:
+        await db.commit()
+
+    return {
+        "test_id": test.id,
+        "test_title": test.title,
+        "test_date": test.test_date,
+        "batch_name": batch_name,
+        "student_id": student_id,
+        "student_name": student_name,
+        "marks_obtained": float(result.marks_obtained) if result.marks_obtained is not None else None,
+        "total_marks": float(test.total_marks or 0),
+        "remarks": result.remarks,
+        "cards": cards,
+        "cache_hits": cache_hits,
+        "newly_generated": newly_generated,
+    }

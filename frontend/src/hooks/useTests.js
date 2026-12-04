@@ -135,3 +135,11 @@ export function useStudentTestResults(studentId) {
         enabled: !!studentId,
     });
 }
+
+
+export function useStudentRemedialSheet() {
+  return useMutation({
+    mutationFn: ({ testId, studentId }) =>
+      generateStudentRemedialSheet(testId, studentId),
+  });
+}

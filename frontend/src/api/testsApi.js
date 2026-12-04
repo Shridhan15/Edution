@@ -91,3 +91,12 @@ export async function fetchStudentTestResults(studentId) {
     const res = await fetch(`${API_BASE}/api/tests/student/${studentId}`);
     return handleResponse(res);
 }
+
+
+export async function generateStudentRemedialSheet(testId, studentId) {
+  const res = await fetch(
+    `${API_BASE}/api/tests/${testId}/results/${studentId}/remedial`,
+    { method: "POST" }
+  );
+  return handleResponse(res);
+}

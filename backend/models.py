@@ -186,6 +186,8 @@ class TestQuestion(Base):
     options = Column(JSONB, nullable=True)
     correct_answer = Column(Text, nullable=False)
     explanation = Column(Text, nullable=True)
+    remedial_card = Column(JSONB, nullable=True)  # Cached AI remedial card for this question
+
     marking_scheme = Column(JSONB, nullable=True)
     marks = Column(Numeric(5, 2), nullable=False, default=1)
     topic_tag = Column(Text, nullable=True)
@@ -206,6 +208,8 @@ class TestResult(Base):
     marks_obtained = Column(Numeric(6, 2), nullable=True)
     status = Column(String(20), nullable=False, default="PENDING")
     remarks = Column(Text, nullable=True)
+    missed_question_ids = Column(JSONB, nullable=True)  # List of missed question UUID strings
+
     graded_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)

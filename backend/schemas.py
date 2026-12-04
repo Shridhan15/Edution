@@ -278,6 +278,7 @@ class StudentMarkEntry(BaseModel):
 
 class BulkMarksUpdateRequest(BaseModel):
     results: List[StudentMarkEntry]
+    missed_question_ids: Optional[List[UUID]] = None
 
 
 # --- API Responses ---
@@ -348,3 +349,44 @@ class StudentTestResultResponse(BaseModel):
     status: str  # "PENDING" | "GRADED" | "ABSENT"
     remarks: Optional[str] = None
     graded_at: Optional[datetime] = None
+    missed_question_ids: Optional[List[UUID]] = None
+
+
+
+
+class RemedialQuickCheck(BaseModel):
+    question: str = Field(..., description="Short self-check practice question")
+    answer: str = Field(..., description="Concise answer to the self-check question")
+
+
+class RemedialCard(BaseModel):
+    concept: str = Field(..., description="Core concept name being remediated")
+    simple_explanation: str = Field(..., description="Clear, jargon-free explanation grounded in study material")
+    key_points: List[str] = Field(..., description="3-4 concise bullet takeaways or formulas")
+    common_mistake: str = Field(..., description="What typically trips students up on this question")
+    worked_example: str = Field(..., description="Step-by-step walkthrough of how to solve this type of question")
+    quick_check: RemedialQuickCheck
+
+
+class RemedialQuestionCardResponse(BaseModel):
+    question_id: UUID
+    section: str
+    question_order: int
+    question_text: str
+    topic_tag: Optional[str] = None
+    card: RemedialCard
+
+
+class StudentRemedialSheetResponse(BaseModel):
+    test_id: UUID
+    test_title: str
+    test_date: Optional[date] = None
+    batch_name: str
+    student_id: UUID
+    student_name: str
+    marks_obtained: Optional[float] = None
+    total_marks: float
+    remarks: Optional[str] = None
+    cards: List[RemedialQuestionCardResponse]
+    cache_hits: int
+    newly_generated: int
