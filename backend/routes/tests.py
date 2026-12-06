@@ -98,3 +98,17 @@ async def get_student_tests(
     db: AsyncSession = Depends(get_db),
 ):
     return await test_service.get_student_test_results(db, student_id)
+
+
+@router.post(
+    "/{test_id}/results/{student_id}/remedial",
+    response_model=schemas.StudentRemedialSheetResponse,
+)
+async def get_student_remedial_sheet(
+    test_id: UUID,
+    student_id: UUID,
+    db: AsyncSession = Depends(get_db),
+):
+    return await test_service.get_or_generate_student_remedial_sheet(
+        db, test_id, student_id, query_material_chunks
+    )

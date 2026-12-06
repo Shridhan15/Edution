@@ -271,14 +271,14 @@ class TestQuestionReviseRequest(BaseModel):
 
 class StudentMarkEntry(BaseModel):
     student_id: UUID
-    marks_obtained: Optional[float] = Field(default=None, ge=0)
-    status: ResultStatus = "GRADED"
+    marks_obtained: Optional[float] = None
+    status: str
     remarks: Optional[str] = None
+    missed_question_ids: Optional[List[UUID]] = None  # <-- add this
 
 
 class BulkMarksUpdateRequest(BaseModel):
     results: List[StudentMarkEntry]
-    missed_question_ids: Optional[List[UUID]] = None
 
 
 # --- API Responses ---
@@ -355,11 +355,15 @@ class StudentTestResultResponse(BaseModel):
 
 
 class RemedialQuickCheck(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     question: str = Field(..., description="Short self-check practice question")
     answer: str = Field(..., description="Concise answer to the self-check question")
 
 
 class RemedialCard(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     concept: str = Field(..., description="Core concept name being remediated")
     simple_explanation: str = Field(..., description="Clear, jargon-free explanation grounded in study material")
     key_points: List[str] = Field(..., description="3-4 concise bullet takeaways or formulas")

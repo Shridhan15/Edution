@@ -2391,3 +2391,497 @@ Fig. 3.1
 }
 
 ================================================================================
+================================================================================
+TIME          : 2026-12-06 17:18:57
+SOURCE        : generate_remedial_card
+MODEL         : openai/gpt-oss-120b
+STATUS        : ERROR
+LATENCY       : 426.4 ms (0.43 s)
+TOKENS        : input=0 | output=0 | total=0
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are a supportive tutor creating a concise remedial study card for a student who missed an exam question. Ground your explanation strictly in the provided study material. Keep language simple, clear, and actionable.
+
+[USER QUERY / PROMPT]
+<study_material>
+40
+Understanding Society: 
+India and Beyond 
+Grade 9 – Part 1 
+Composition and Structure of  
+the Atmosphere
+Composition of the Atmosphere
+The Earth’s atmosphere is composed of a mixture of various gases. 
+Nitrogen and oxygen are the two primary and most abundant 
+gases that are essential to life on the Earth. Carbon dioxide, argon, 
+helium, neon, krypton, xenon, ozone, and hydrogen are some other 
+gases present in the atmosphere, but are found in lesser quantities. 
+Besides these, the atmosphere also consists of water vapour and 
+tiny dust particles. The amount of water vapour in the atmosphere 
+varies, but it generally ranges from 0.1 per cent to 0.4 per cent. It 
+plays a significant role in cloud formation and precipitation. The 
+composition of the atmosphere also varies with altitude. 
+Nitrogen 78%
+Oxygen 
+21%
+Others 0.03%
+Carbon Dioxide 0.04%
+Argon 0.93%
+Fig. 3.2. Composition of the atmosphere 
+LET’S RECALL
+How is nitrogen useful for plants? Remember that you learnt  
+this in the chapter ‘The Invisible Living World: Beyond Our  
+Naked Eyes’, in your Grade 8 Science textbook.
+Structure of the Atmosphere
+The atmosphere has a layered structure. These layers are defined 
+on the basis of changes in temperature and density with increasing 
+altitude. The density of air is highest near the Earth’s surface and
+
+41
+3 – Atmosphere 
+and Climate
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+THERMOSPHERE
+Aeroplane
+Mesopause
+Height (km)
+This line represents 
+variation in 
+temperature with 
+increasing altitude.
+Tropopause
+EXOSPHERE
+STRATOSPHERE
+Stratopause
+MESOSPHERE
+TROPOSPHERE
+Fig. 3.3. Layers of the atmosphere 
+decreases with altitude. The major layers extending from the Earth’s 
+surface to outer space are illustrated below.
+Altitude: 
+The height 
+of a location 
+above mean sea 
+level is called 
+altitude, usually 
+measured in 
+metres or feet. 
+The mean 
+sea level is 
+considered zero.
+OZONE
+	
+
+Troposphere: The troposphere is the most important layer of 
+the atmosphere, with an average heig
+</study_material>
+
+<missed_question>
+{"question_text":"Which layer of the atmosphere has the highest air density?","question_type":"MCQ","options":["Troposphere","Stratosphere","Mesosphere","Thermosphere"],"correct_answer":"Troposphere","explanation":"Air density is greatest near the Earth's surface, which lies in the troposphere.","topic_tag":"Composition and Structure of the Atmosphere"}
+</missed_question>
+
+Generate a RemedialCard helping a student master this exact concept.
+
+[ERROR]
+Error code: 400 - {'error': {'message': "invalid JSON schema for response_format: 'remedial_card': /$defs/RemedialQuickCheck: `additionalProperties:false` must be set on every object", 'type': 'invalid_request_error', 'param': 'response_format', 'schema_path': '/$defs/RemedialQuickCheck', 'schema_path_segments': ['$', '$defs', 'RemedialQuickCheck'], 'schema_kind': 'additional_properties'}}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-06 17:23:08
+SOURCE        : generate_remedial_card
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 2422.6 ms (2.42 s)
+TOKENS        : input=1047 | output=827 | total=1874
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are a supportive tutor creating a concise remedial study card for a student who missed an exam question. Ground your explanation strictly in the provided study material. Keep language simple, clear, and actionable.
+
+[USER QUERY / PROMPT]
+<study_material>
+40
+Understanding Society: 
+India and Beyond 
+Grade 9 – Part 1 
+Composition and Structure of  
+the Atmosphere
+Composition of the Atmosphere
+The Earth’s atmosphere is composed of a mixture of various gases. 
+Nitrogen and oxygen are the two primary and most abundant 
+gases that are essential to life on the Earth. Carbon dioxide, argon, 
+helium, neon, krypton, xenon, ozone, and hydrogen are some other 
+gases present in the atmosphere, but are found in lesser quantities. 
+Besides these, the atmosphere also consists of water vapour and 
+tiny dust particles. The amount of water vapour in the atmosphere 
+varies, but it generally ranges from 0.1 per cent to 0.4 per cent. It 
+plays a significant role in cloud formation and precipitation. The 
+composition of the atmosphere also varies with altitude. 
+Nitrogen 78%
+Oxygen 
+21%
+Others 0.03%
+Carbon Dioxide 0.04%
+Argon 0.93%
+Fig. 3.2. Composition of the atmosphere 
+LET’S RECALL
+How is nitrogen useful for plants? Remember that you learnt  
+this in the chapter ‘The Invisible Living World: Beyond Our  
+Naked Eyes’, in your Grade 8 Science textbook.
+Structure of the Atmosphere
+The atmosphere has a layered structure. These layers are defined 
+on the basis of changes in temperature and density with increasing 
+altitude. The density of air is highest near the Earth’s surface and
+
+41
+3 – Atmosphere 
+and Climate
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+THERMOSPHERE
+Aeroplane
+Mesopause
+Height (km)
+This line represents 
+variation in 
+temperature with 
+increasing altitude.
+Tropopause
+EXOSPHERE
+STRATOSPHERE
+Stratopause
+MESOSPHERE
+TROPOSPHERE
+Fig. 3.3. Layers of the atmosphere 
+decreases with altitude. The major layers extending from the Earth’s 
+surface to outer space are illustrated below.
+Altitude: 
+The height 
+of a location 
+above mean sea 
+level is called 
+altitude, usually 
+measured in 
+metres or feet. 
+The mean 
+sea level is 
+considered zero.
+OZONE
+	
+
+Troposphere: The troposphere is the most important layer of 
+the atmosphere, with an average heig
+</study_material>
+
+<missed_question>
+{"question_text":"Which gas is present in the atmosphere at about 0.04%?","question_type":"MCQ","options":["Oxygen","Argon","Carbon Dioxide","Neon"],"correct_answer":"Carbon Dioxide","explanation":"Carbon dioxide makes up roughly 0.04% of the atmospheric composition.","topic_tag":"Composition and Structure of the Atmosphere"}
+</missed_question>
+
+Generate a RemedialCard helping a student master this exact concept.
+
+[RESPONSE]
+{"concept":"Atmospheric composition percentages","simple_explanation":"The atmosphere is made mostly of nitrogen (78%) and oxygen (21%). Smaller gases are present in tiny amounts. Carbon dioxide is one of these trace gases and it makes up about 0.04% of the air we breathe.","key_points":["Nitrogen ≈ 78% and oxygen ≈ 21% are the dominant gases.","Trace gases are each less than 1% of the atmosphere.","Carbon dioxide’s proportion is about 0.04%, shown in the composition table.","Read the numbers carefully – 0.04% is much smaller than 0.93% (argon)."],"common_mistake":"Students often choose oxygen or argon because they are familiar, but they forget to look at the exact percentage; 0.04% matches carbon dioxide, not the larger percentages.","worked_example":"The composition table lists: Nitrogen 78%, Oxygen 21%, Argon 0.93%, Carbon Dioxide 0.04%, Others 0.03%. To answer “Which gas is about 0.04%?” scan the list for the value 0.04%. The only gas with that value is Carbon Dioxide, so the correct answer is Carbon Dioxide.","quick_check":{"question":"Which gas makes up about 0.93% of the atmosphere?","answer":"Argon"}}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-06 17:25:49
+SOURCE        : generate_remedial_card
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 2074.1 ms (2.07 s)
+TOKENS        : input=1047 | output=501 | total=1548
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are a supportive tutor creating a concise remedial study card for a student who missed an exam question. Ground your explanation strictly in the provided study material. Keep language simple, clear, and actionable.
+
+[USER QUERY / PROMPT]
+<study_material>
+40
+Understanding Society: 
+India and Beyond 
+Grade 9 – Part 1 
+Composition and Structure of  
+the Atmosphere
+Composition of the Atmosphere
+The Earth’s atmosphere is composed of a mixture of various gases. 
+Nitrogen and oxygen are the two primary and most abundant 
+gases that are essential to life on the Earth. Carbon dioxide, argon, 
+helium, neon, krypton, xenon, ozone, and hydrogen are some other 
+gases present in the atmosphere, but are found in lesser quantities. 
+Besides these, the atmosphere also consists of water vapour and 
+tiny dust particles. The amount of water vapour in the atmosphere 
+varies, but it generally ranges from 0.1 per cent to 0.4 per cent. It 
+plays a significant role in cloud formation and precipitation. The 
+composition of the atmosphere also varies with altitude. 
+Nitrogen 78%
+Oxygen 
+21%
+Others 0.03%
+Carbon Dioxide 0.04%
+Argon 0.93%
+Fig. 3.2. Composition of the atmosphere 
+LET’S RECALL
+How is nitrogen useful for plants? Remember that you learnt  
+this in the chapter ‘The Invisible Living World: Beyond Our  
+Naked Eyes’, in your Grade 8 Science textbook.
+Structure of the Atmosphere
+The atmosphere has a layered structure. These layers are defined 
+on the basis of changes in temperature and density with increasing 
+altitude. The density of air is highest near the Earth’s surface and
+
+41
+3 – Atmosphere 
+and Climate
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+THERMOSPHERE
+Aeroplane
+Mesopause
+Height (km)
+This line represents 
+variation in 
+temperature with 
+increasing altitude.
+Tropopause
+EXOSPHERE
+STRATOSPHERE
+Stratopause
+MESOSPHERE
+TROPOSPHERE
+Fig. 3.3. Layers of the atmosphere 
+decreases with altitude. The major layers extending from the Earth’s 
+surface to outer space are illustrated below.
+Altitude: 
+The height 
+of a location 
+above mean sea 
+level is called 
+altitude, usually 
+measured in 
+metres or feet. 
+The mean 
+sea level is 
+considered zero.
+OZONE
+	
+
+Troposphere: The troposphere is the most important layer of 
+the atmosphere, with an average heig
+</study_material>
+
+<missed_question>
+{"question_text":"Which gas is present in the atmosphere at about 0.04%?","question_type":"MCQ","options":["Oxygen","Argon","Carbon Dioxide","Neon"],"correct_answer":"Carbon Dioxide","explanation":"Carbon dioxide makes up roughly 0.04% of the atmospheric composition.","topic_tag":"Composition and Structure of the Atmosphere"}
+</missed_question>
+
+Generate a RemedialCard helping a student master this exact concept.
+
+[RESPONSE]
+{"concept":"Atmospheric composition percentages","simple_explanation":"The atmosphere is mostly nitrogen (78%) and oxygen (21%). Carbon dioxide is a trace gas that makes up about 0.04% of the air, which is much less than the major gases but still important for climate.","key_points":["Nitrogen ≈ 78%, Oxygen ≈ 21% of the atmosphere","Carbon dioxide ≈ 0.04% (a trace gas)","Other gases together are about 0.03%","Remember 0.04% is 0.04 out of 100, not 4%"],"common_mistake":"Students often pick oxygen or argon because they are listed in the options, or they misread 0.04% as 4%. The correct trace gas at 0.04% is carbon dioxide.","worked_example":"Step 1: Look at the composition table in the study material.\nStep 2: Find the percentage listed for each gas.\nStep 3: Identify the gas with a value of 0.04%.\nStep 4: The table shows Carbon Dioxide = 0.04%, so that is the answer.","quick_check":{"question":"Which gas makes up about 0.04% of the atmosphere?","answer":"Carbon Dioxide"}}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-06 17:25:52
+SOURCE        : generate_remedial_card
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 1564.3 ms (1.56 s)
+TOKENS        : input=1047 | output=461 | total=1508
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are a supportive tutor creating a concise remedial study card for a student who missed an exam question. Ground your explanation strictly in the provided study material. Keep language simple, clear, and actionable.
+
+[USER QUERY / PROMPT]
+<study_material>
+40
+Understanding Society: 
+India and Beyond 
+Grade 9 – Part 1 
+Composition and Structure of  
+the Atmosphere
+Composition of the Atmosphere
+The Earth’s atmosphere is composed of a mixture of various gases. 
+Nitrogen and oxygen are the two primary and most abundant 
+gases that are essential to life on the Earth. Carbon dioxide, argon, 
+helium, neon, krypton, xenon, ozone, and hydrogen are some other 
+gases present in the atmosphere, but are found in lesser quantities. 
+Besides these, the atmosphere also consists of water vapour and 
+tiny dust particles. The amount of water vapour in the atmosphere 
+varies, but it generally ranges from 0.1 per cent to 0.4 per cent. It 
+plays a significant role in cloud formation and precipitation. The 
+composition of the atmosphere also varies with altitude. 
+Nitrogen 78%
+Oxygen 
+21%
+Others 0.03%
+Carbon Dioxide 0.04%
+Argon 0.93%
+Fig. 3.2. Composition of the atmosphere 
+LET’S RECALL
+How is nitrogen useful for plants? Remember that you learnt  
+this in the chapter ‘The Invisible Living World: Beyond Our  
+Naked Eyes’, in your Grade 8 Science textbook.
+Structure of the Atmosphere
+The atmosphere has a layered structure. These layers are defined 
+on the basis of changes in temperature and density with increasing 
+altitude. The density of air is highest near the Earth’s surface and
+
+41
+3 – Atmosphere 
+and Climate
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+THERMOSPHERE
+Aeroplane
+Mesopause
+Height (km)
+This line represents 
+variation in 
+temperature with 
+increasing altitude.
+Tropopause
+EXOSPHERE
+STRATOSPHERE
+Stratopause
+MESOSPHERE
+TROPOSPHERE
+Fig. 3.3. Layers of the atmosphere 
+decreases with altitude. The major layers extending from the Earth’s 
+surface to outer space are illustrated below.
+Altitude: 
+The height 
+of a location 
+above mean sea 
+level is called 
+altitude, usually 
+measured in 
+metres or feet. 
+The mean 
+sea level is 
+considered zero.
+OZONE
+	
+
+Troposphere: The troposphere is the most important layer of 
+the atmosphere, with an average heig
+</study_material>
+
+<missed_question>
+{"question_text":"Which layer of the atmosphere has the highest air density?","question_type":"MCQ","options":["Troposphere","Stratosphere","Mesosphere","Thermosphere"],"correct_answer":"Troposphere","explanation":"Air density is greatest near the Earth's surface, which lies in the troposphere.","topic_tag":"Composition and Structure of the Atmosphere"}
+</missed_question>
+
+Generate a RemedialCard helping a student master this exact concept.
+
+[RESPONSE]
+{"concept":"Air density variation with altitude","simple_explanation":"Air density means how much air mass is packed into a given space. Near the ground the air is thick and heavy, and as you go higher the air gets thinner. Because the troposphere is the layer that touches the Earth's surface, it has the highest air density of all the atmospheric layers.","key_points":["Density is highest near the Earth's surface and drops with altitude","The troposphere is the lowest layer, so it contains the densest air","Higher layers (stratosphere, mesosphere, thermosphere) have progressively lower density"],"common_mistake":"Choosing a higher layer (e.g., stratosphere) because it sounds more important, forgetting that density decreases upward.","worked_example":"Question: Which atmospheric layer has the greatest air density?\nStep 1: Recall that density is greatest near the surface.\nStep 2: Identify the layer that is closest to the surface – the troposphere.\nStep 3: Choose \"Troposphere\" as the answer.\nResult: The troposphere has the highest air density.","quick_check":{"question":"Which layer of the atmosphere has the lowest air density?","answer":"Thermosphere"}}
+
+================================================================================
+================================================================================
+TIME          : 2026-12-06 17:25:54
+SOURCE        : generate_remedial_card
+MODEL         : openai/gpt-oss-120b
+STATUS        : SUCCESS
+LATENCY       : 2101.1 ms (2.10 s)
+TOKENS        : input=972 | output=743 | total=1715
+--------------------------------------------------------------------------------
+[SYSTEM PROMPT]
+You are a supportive tutor creating a concise remedial study card for a student who missed an exam question. Ground your explanation strictly in the provided study material. Keep language simple, clear, and actionable.
+
+[USER QUERY / PROMPT]
+<study_material>
+53
+3 – Atmosphere 
+and Climate
+Climate Change
+One of the most urgent challenges that the Earth is facing today is 
+climate change. It refers to long-term changes in weather patterns, 
+such as temperature, rainfall, and wind, caused mainly by human 
+activities, including the burning of fossil fuels, deforestation, and 
+industrial pollution that releases gases like carbon dioxide into the 
+atmosphere. These actions increase greenhouse gases such as carbon 
+dioxide, methane, nitrous oxide, water vapour in the atmosphere, 
+trapping heat and raising global temperatures. As a result, we are 
+witnessing more frequent floods, droughts, melting of glaciers, 
+rising sea levels, and loss of biodiversity. Climate change not only 
+threatens ecosystems but also impacts human health, agriculture, 
+and livelihoods. You may recall that you have read about ‘climate 
+change’ in your grade 8 Science textbook. What actions can be 
+taken to reduce such changes? It also has great impact on almost all 
+sections of the population including women and children. Tackling 
+this issue requires collective efforts—reducing carbon footprints, 
+using renewable energy, protecting forests, and adopting sustainable 
+lifestyles. Every small step counts, and every human being plays a 
+vital role in shaping a healthier and greener future.
+LET’S EXPLORE 
+My Carbon Footprint 
+Step 1: My Daily Habits
+Tick the options that best describe you.
+A.	
+Transport
+	
+I usually walk/use a cycle. (Low impact)
+	
+I use public tran
+
+57
+3 – Atmosphere 
+and Climate
+	
+Æ
+Climate change is the long-term change in weather caused 
+mainly by human activities like burning fuels and cutting trees, 
+which leads to global warming and extreme weather conditions. 
+	
+Æ
+We can reduce our carbon footprint by saving energy, using 
+renewable sources, planting trees, and living in more eco-
+friendly ways.
+Questions and activities 
+1.	
+What is atmosphere? Explain its composition with the help of 
+a pie diagram.
+2.	
+Draw a labelled diagram of 
+</study_material>
+
+<missed_question>
+{"question_text":"Which of the following is NOT listed as a greenhouse gas in the study context?","question_type":"MCQ","options":["Methane","Nitrogen","Water vapour","Carbon Dioxide"],"correct_answer":"Nitrogen","explanation":"Nitrogen is abundant but not mentioned as a greenhouse gas in the passage.","topic_tag":"Climate Change"}
+</missed_question>
+
+Generate a RemedialCard helping a student master this exact concept.
+
+[RESPONSE]
+{"concept":"Greenhouse gases","simple_explanation":"Greenhouse gases are gases in the atmosphere that trap heat and cause warming. The passage lists carbon dioxide, methane, nitrous oxide and water vapour as greenhouse gases. Nitrogen, although abundant in air, is not mentioned as a greenhouse gas.","key_points":["Greenhouse gases trap infrared radiation and raise global temperature.","The passage names CO₂, CH₄, N₂O and water vapour as greenhouse gases.","Nitrogen (N₂) is not a greenhouse gas in the study material.","Reducing emissions of the listed gases helps slow climate change."],"common_mistake":"Choosing nitrogen as a greenhouse gas because it makes up most of the air, even though the passage does not list it as one.","worked_example":"Question: Which gas is NOT a greenhouse gas according to the text?\nOptions: A) Methane B) Nitrogen C) Water vapour D) Carbon Dioxide\nSolution: Eliminate the gases that the passage says trap heat – methane, water vapour, carbon dioxide. The remaining option, nitrogen, is not listed as a greenhouse gas, so the correct answer is B.)","quick_check":{"question":"Which of the following gases is identified as a greenhouse gas in the passage?","answer":"Carbon Dioxide"}}
+
+================================================================================

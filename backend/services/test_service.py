@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
 from typing import List, Optional
 from uuid import UUID
+import asyncio
+
 
 from fastapi import HTTPException
 from sqlalchemy import select, func
@@ -572,11 +574,17 @@ async def get_or_generate_student_remedial_sheet(
             chunks = []
             if q.source_material_id:
                 query_text = f"{q.topic_tag or ''} {q.question_text[:120]}".strip()
-                chunks = await query_chunks_fn(
-                    query=query_text,
-                    material_ids=[str(q.source_material_id)],
+                raw_chunks = await query_chunks_fn(
+                    query_text=query_text,
+                    material_id=str(q.source_material_id),
                     top_k=2,
                 )
+                chunks = [
+                    c.get("text") or c.get("content") or str(c)
+                    if isinstance(c, dict)
+                    else str(c)
+                    for c in raw_chunks
+                ]
 
             q_dict = {
                 "question_text": q.question_text,
@@ -587,8 +595,10 @@ async def get_or_generate_student_remedial_sheet(
                 "marking_scheme": q.marking_scheme,
                 "topic_tag": q.topic_tag,
             }
-            card_data = await test_ai_service.generate_remedial_card_for_question(
-                q_dict, chunks
+            card_data = await asyncio.to_thread(
+                test_ai_service.generate_remedial_card_for_question,
+                q_dict,
+                chunks,
             )
             q.remedial_card = card_data  # Cache in DB for all future students
 
