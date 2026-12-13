@@ -394,3 +394,25 @@ class StudentRemedialSheetResponse(BaseModel):
     cards: List[RemedialQuestionCardResponse]
     cache_hits: int
     newly_generated: int
+
+
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
+class AuthUserResponse(BaseModel):
+    id: UUID
+    email: str
+    role: str
+    must_change_password: bool
+    student_id: Optional[UUID] = None
+    teacher_id: Optional[UUID] = None
+    full_name: Optional[str] = None

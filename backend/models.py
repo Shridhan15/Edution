@@ -1,5 +1,5 @@
 # backend/models.py
-from sqlalchemy import Column, String, Integer, Numeric, Date, DateTime, ForeignKey, text, JSON, Time,UniqueConstraint, Text, func
+from sqlalchemy import Column, String, Integer, Numeric, Date,Boolean, DateTime, ForeignKey, text, JSON, Time,UniqueConstraint, Text, func
 from sqlalchemy.dialects.postgresql import UUID, ARRAY,JSONB
 from sqlalchemy.orm import relationship
 from database import Base
@@ -19,7 +19,8 @@ class Teacher(Base):
     full_name = Column(String(255), nullable=False)
     email = Column(String(255), unique=True, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"))
-
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), unique=True, nullable=True)
+    user = relationship("User", back_populates="teacher")
 
 
 class Student(Base):
@@ -27,6 +28,7 @@ class Student(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, server_default=text("uuid_generate_v4()"))
     organization_id = Column(UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False)
     class_id = Column(UUID(as_uuid=True), ForeignKey("classes.id", ondelete="SET NULL"), nullable=True)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), unique=True, nullable=True)
     full_name = Column(String(255), nullable=False)
     parent_name = Column(String(255), nullable=True)
     parent_phone = Column(String(20), nullable=True)
@@ -34,6 +36,10 @@ class Student(Base):
     photo_url = Column(String, nullable=True)
     joining_date = Column(Date, server_default=text("CURRENT_DATE"))
     created_at = Column(DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"))
+
+    user = relationship("User", back_populates="student")
+
+
 
 class AcademicEvent(Base):
     __tablename__ = "academic_events"
@@ -215,3 +221,21 @@ class TestResult(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     test = relationship("Test", back_populates="results")
+
+
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, server_default=text("uuid_generate_v4()"))
+    organization_id = Column(UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=True)
+    email = Column(String(255), unique=True, nullable=False, index=True)
+    password_hash = Column(Text, nullable=False)
+    role = Column(String(20), nullable=False)  # "TEACHER" | "STUDENT"
+    is_active = Column(Boolean, nullable=False, default=True)
+    must_change_password = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"))
+
+    student = relationship("Student", back_populates="user", uselist=False)
+    teacher = relationship("Teacher", back_populates="user", uselist=False)
