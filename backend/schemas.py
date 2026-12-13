@@ -19,6 +19,7 @@ class StudentResponse(StudentBase):
     id: UUID4
     organization_id: UUID4
     joining_date: date
+    user_id: Optional[UUID] = None
     photo_url: Optional[str] = None
     created_at: datetime
 
@@ -416,3 +417,15 @@ class AuthUserResponse(BaseModel):
     student_id: Optional[UUID] = None
     teacher_id: Optional[UUID] = None
     full_name: Optional[str] = None
+
+
+
+class EnablePortalRequest(BaseModel):
+    email: str
+
+
+class EnablePortalResponse(BaseModel):
+    student_id: UUID
+    email: str
+    temp_password: str
+    message: str

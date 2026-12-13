@@ -1,9 +1,13 @@
+from click import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 import models
 import schemas
-from fastapi import HTTPException, UploadFile
+import secrets
+import string
+from fastapi import HTTPException, UploadFile,status
 from services import storage_service
+from core.security import hash_password
 
 async def get_default_organization(db: AsyncSession):
     # Grab the first organization in the database
@@ -109,4 +113,59 @@ async def get_student_profile(db: AsyncSession, student_id: str):
         "photo_url": student.photo_url,
         "created_at": student.created_at,
         "batches": batches,
+    }
+
+
+
+def _generate_temp_password(length: int = 10) -> str:
+    alphabet = string.ascii_letters + string.digits
+    return "".join(secrets.choice(alphabet) for _ in range(length))
+
+
+async def enable_student_portal(db: AsyncSession, student_id: str, email: str):
+    try:
+        sid = UUID(student_id)
+    except ValueError:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid student ID")
+
+    student = await db.get(models.Student, sid)
+    if not student:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student not found")
+
+    if student.user_id is not None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Portal access is already enabled for this student",
+        )
+
+    normalized_email = email.strip().lower()
+    existing_user = (
+        await db.execute(select(models.User).where(models.User.email == normalized_email))
+    ).scalar_one_or_none()
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email already exists",
+        )
+
+    temp_password = _generate_temp_password()
+    user = models.User(
+        organization_id=student.organization_id,
+        email=normalized_email,
+        password_hash=hash_password(temp_password),
+        role="STUDENT",
+        is_active=True,
+        must_change_password=True,
+    )
+    db.add(user)
+    await db.flush()  # populates user.id
+
+    student.user_id = user.id
+    await db.commit()
+
+    return {
+        "student_id": student.id,
+        "email": normalized_email,
+        "temp_password": temp_password,
+        "message": "Student portal account created. Share these credentials with the student.",
     }

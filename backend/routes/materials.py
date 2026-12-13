@@ -4,10 +4,15 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database import get_db
+from core.deps import require_role
 import schemas
 from services import material_service
 
-router = APIRouter(prefix="/api/curriculum", tags=["Materials"])
+router = APIRouter(
+    prefix="/api/curriculum",
+    tags=["Materials"],
+    dependencies=[Depends(require_role("TEACHER"))],
+)
 
 
 @router.post(
