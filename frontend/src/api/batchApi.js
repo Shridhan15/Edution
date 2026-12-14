@@ -1,19 +1,19 @@
-const BASE_URL = "http://localhost:8000/api";
+import { apiFetch } from "./apiClient";
 
 export async function fetchBatches() {
-  const res = await fetch(`${BASE_URL}/batches`);
+  const res = await apiFetch("/batches");
   if (!res.ok) throw new Error("Failed to fetch batches");
   return res.json();
 }
 
 export async function fetchBatchDetail(batchId) {
-  const res = await fetch(`${BASE_URL}/batches/${batchId}`);
+  const res = await apiFetch(`/batches/${batchId}`);
   if (!res.ok) throw new Error("Failed to fetch batch details");
   return res.json();
 }
 
 export async function createBatch(batchData) {
-  const res = await fetch(`${BASE_URL}/batches`, {
+  const res = await apiFetch("/batches", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(batchData),
@@ -26,14 +26,14 @@ export async function createBatch(batchData) {
 }
 
 export async function deleteBatch(batchId) {
-  const res = await fetch(`${BASE_URL}/batches/${batchId}`, {
+  const res = await apiFetch(`/batches/${batchId}`, {
     method: "DELETE",
   });
   if (!res.ok) throw new Error("Failed to delete batch");
 }
 
 export async function addStudentsToBatch(batchId, studentIds) {
-  const res = await fetch(`${BASE_URL}/batches/${batchId}/students`, {
+  const res = await apiFetch(`/batches/${batchId}/students`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ student_ids: studentIds }),
@@ -43,7 +43,7 @@ export async function addStudentsToBatch(batchId, studentIds) {
 }
 
 export async function removeStudentFromBatch(batchId, studentId) {
-  const res = await fetch(`${BASE_URL}/batches/${batchId}/students/${studentId}`, {
+  const res = await apiFetch(`/batches/${batchId}/students/${studentId}`, {
     method: "DELETE",
   });
   if (!res.ok) throw new Error("Failed to remove student from batch");

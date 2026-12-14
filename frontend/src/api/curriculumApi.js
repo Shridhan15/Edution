@@ -1,14 +1,14 @@
-const BASE_URL = "http://localhost:8000/api/curriculum";
+import { apiFetch } from "./apiClient";
 
 // Classes
 export async function fetchClasses() {
-    const res = await fetch(`${BASE_URL}/classes`);
+    const res = await apiFetch("/curriculum/classes");
     if (!res.ok) throw new Error("Failed to fetch classes");
     return res.json();
 }
 
 export async function createClass(data) {
-    const res = await fetch(`${BASE_URL}/classes`, {
+    const res = await apiFetch("/curriculum/classes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -19,13 +19,13 @@ export async function createClass(data) {
 
 // Subjects
 export async function fetchSubjects(classId) {
-    const res = await fetch(`${BASE_URL}/classes/${classId}/subjects`);
+    const res = await apiFetch(`/curriculum/classes/${classId}/subjects`);
     if (!res.ok) throw new Error("Failed to fetch subjects");
     return res.json();
 }
 
 export async function createSubject(data) {
-    const res = await fetch(`${BASE_URL}/subjects`, {
+    const res = await apiFetch("/curriculum/subjects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -36,13 +36,13 @@ export async function createSubject(data) {
 
 // Chapters
 export async function fetchChapters(subjectId) {
-    const res = await fetch(`${BASE_URL}/subjects/${subjectId}/chapters`);
+    const res = await apiFetch(`/curriculum/subjects/${subjectId}/chapters`);
     if (!res.ok) throw new Error("Failed to fetch chapters");
     return res.json();
 }
 
 export async function createChapter(data) {
-    const res = await fetch(`${BASE_URL}/chapters`, {
+    const res = await apiFetch("/curriculum/chapters", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

@@ -1,7 +1,7 @@
-const BASE_URL = "http://localhost:8000/api/curriculum";
+import { apiFetch } from "./apiClient";
 
 export async function fetchChapterMaterials(chapterId) {
-    const res = await fetch(`${BASE_URL}/chapters/${chapterId}/materials`);
+    const res = await apiFetch(`/curriculum/chapters/${chapterId}/materials`);
     if (!res.ok) throw new Error("Failed to fetch chapter materials");
     return res.json();
 }
@@ -13,7 +13,7 @@ export async function uploadChapterMaterial({ chapterId, file, title }) {
         formData.append("title", title.trim());
     }
 
-    const res = await fetch(`${BASE_URL}/chapters/${chapterId}/materials`, {
+    const res = await apiFetch(`/curriculum/chapters/${chapterId}/materials`, {
         method: "POST",
         body: formData,
     });
@@ -26,7 +26,7 @@ export async function uploadChapterMaterial({ chapterId, file, title }) {
 }
 
 export async function deleteMaterial(materialId) {
-    const res = await fetch(`${BASE_URL}/materials/${materialId}`, {
+    const res = await apiFetch(`/curriculum/materials/${materialId}`, {
         method: "DELETE",
     });
     if (!res.ok) {
