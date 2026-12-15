@@ -67,10 +67,19 @@ async def login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",
         )
+
+
+
     if not user.is_active:
+        detail = (
+            "Portal disabled by teacher"
+            if user.role == "STUDENT"
+            else "Account is deactivated"
+        )
         raise HTTPException(
+
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Account is deactivated",
+            detail=detail,
         )
 
     access_token = create_access_token(str(user.id), user.role)

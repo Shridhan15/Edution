@@ -22,6 +22,7 @@ class StudentResponse(StudentBase):
     user_id: Optional[UUID] = None
     photo_url: Optional[str] = None
     created_at: datetime
+    portal_active: Optional[bool] = None
 
     class Config:
         from_attributes = True # Tells Pydantic to read data even if it is not a dict (like SQLAlchemy models)
@@ -128,10 +129,6 @@ class BatchSummary(BaseModel):
 
     class Config:
         from_attributes = True
-
-class StudentDetailResponse(StudentResponse):
-    batches: List[BatchSummary] = []
-
 
 
 
@@ -429,3 +426,24 @@ class EnablePortalResponse(BaseModel):
     email: str
     temp_password: str
     message: str
+
+
+
+class StudentDetailResponse(StudentResponse):
+    batches: List[BatchSummary] = []
+    portal_active: Optional[bool] = None
+
+
+class PortalStatusUpdate(BaseModel):
+    is_active: bool
+
+
+class PortalStatusResponse(BaseModel):
+    student_id: UUID4
+    user_id: UUID4
+    is_active: bool
+
+
+class ResetPasswordResponse(BaseModel):
+    email: str
+    temp_password: str

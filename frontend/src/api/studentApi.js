@@ -84,3 +84,32 @@ export async function deleteStudent(studentId) {
     throw new Error(errorData.detail || "Failed to delete student");
   }
 }
+
+
+
+
+export async function resetStudentPortalPassword(studentId) {
+  const response = await apiFetch(`/students/${studentId}/reset-password`, {
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Failed to reset password");
+  }
+  return response.json();
+}
+
+export async function toggleStudentPortalStatus(studentId, isActive) {
+  const response = await apiFetch(`/students/${studentId}/portal-status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ is_active: isActive }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Failed to update portal status");
+  }
+  return response.json();
+}

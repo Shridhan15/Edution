@@ -19,6 +19,19 @@ export default function StudentList() {
     return Object.fromEntries(classes.map((cls) => [cls.id, cls.name]));
   }, [classes]);
 
+  const sortedStudents = useMemo(() => {
+    const isPortalActive = (s) =>
+      Boolean(s.user_id) && s.portal_active !== false;
+
+    return [...students].sort((a, b) => {
+      const aActive = isPortalActive(a);
+      const bActive = isPortalActive(b);
+
+      if (aActive !== bActive) return aActive ? -1 : 1;
+      return a.full_name.localeCompare(b.full_name);
+    });
+  }, [students]);
+
   const handleConfirmDelete = async () => {
     if (!studentToDelete) return;
     await removeStudent(studentToDelete.id);
@@ -54,7 +67,7 @@ export default function StudentList() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {students.map((student) => (
+          {sortedStudents.map((student) => (
             <StudentCard
               key={student.id}
               student={student}

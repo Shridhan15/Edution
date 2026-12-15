@@ -14,7 +14,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-white p-6 flex flex-col justify-between">
+      <aside className="w-64 bg-slate-900 text-white p-6 flex flex-col justify-between sticky top-0 h-screen shrink-0">
         <div>
           <h2 className="text-xl font-bold mb-8">EduNova AI</h2>
           <nav className="flex flex-col space-y-4">

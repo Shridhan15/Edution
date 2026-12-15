@@ -64,3 +64,31 @@ async def enable_portal(
 @router.delete("/{student_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[teacher_only])
 async def delete_student(student_id: str, db: AsyncSession = Depends(get_db)):
     await student_service.delete_student(db, student_id)
+
+
+
+@router.post(
+    "/{student_id}/reset-password",
+    response_model=schemas.ResetPasswordResponse,
+    dependencies=[Depends(require_role("TEACHER"))],
+)
+async def reset_student_password(
+    student_id: str,
+    db: AsyncSession = Depends(get_db),
+):
+    return await student_service.reset_student_portal_password(db, student_id)
+
+
+@router.patch(
+    "/{student_id}/portal-status",
+    response_model=schemas.PortalStatusResponse,
+    dependencies=[Depends(require_role("TEACHER"))],
+)
+async def update_student_portal_status(
+    student_id: str,
+    payload: schemas.PortalStatusUpdate,
+    db: AsyncSession = Depends(get_db),
+):
+    return await student_service.toggle_student_portal_status(
+        db, student_id, payload.is_active
+    )

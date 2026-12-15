@@ -45,10 +45,21 @@ async def get_all_students(db: AsyncSession):
 
 
 async def get_student_by_id(db: AsyncSession, student_id: str):
-    result = await db.execute(select(models.Student).where(models.Student.id == student_id))
+    result = await db.execute(
+        select(models.Student).where(models.Student.id == student_id)
+    )
     student = result.scalars().first()
     if not student:
         raise HTTPException(status_code=404, detail="Student not found")
+
+    if student.user_id:
+        user_result = await db.execute(
+            select(models.User.is_active).where(models.User.id == student.user_id)
+        )
+        student.portal_active = user_result.scalar_one_or_none()
+    else:
+        student.portal_active = None
+
     return student
 
 
@@ -112,6 +123,8 @@ async def get_student_profile(db: AsyncSession, student_id: str):
         "joining_date": student.joining_date,
         "photo_url": student.photo_url,
         "created_at": student.created_at,
+        "user_id": student.user_id,
+        "portal_active": student.portal_active,
         "batches": batches,
     }
 
@@ -168,4 +181,68 @@ async def enable_student_portal(db: AsyncSession, student_id: str, email: str):
         "email": normalized_email,
         "temp_password": temp_password,
         "message": "Student portal account created. Share these credentials with the student.",
+    }
+
+
+
+async def reset_student_portal_password(db: AsyncSession, student_id: str):
+    result = await db.execute(
+        select(models.Student).where(models.Student.id == student_id)
+    )
+    student = result.scalar_one_or_none()
+    if not student or not student.user_id:
+        raise HTTPException(
+            status_code=404, detail="Student portal account not found"
+        )
+
+    
+
+    user_result = await db.execute(
+        select(models.User).where(models.User.id == student.user_id)
+    )
+    user = user_result.scalar_one_or_none()
+
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Re-enable the student's portal before resetting their password",
+        )
+
+    if not user:
+        raise HTTPException(status_code=404, detail="Linked user not found")
+
+    temp_password = secrets.token_urlsafe(8)
+    user.password_hash = hash_password(temp_password)
+    user.must_change_password = True
+
+    await db.commit()
+    return {"email": user.email, "temp_password": temp_password}
+
+
+
+async def toggle_student_portal_status(
+    db: AsyncSession, student_id: str, is_active: bool
+):
+    result = await db.execute(
+        select(models.Student).where(models.Student.id == student_id)
+    )
+    student = result.scalar_one_or_none()
+    if not student or not student.user_id:
+        raise HTTPException(
+            status_code=404, detail="Student portal account not found"
+        )
+
+    user_result = await db.execute(
+        select(models.User).where(models.User.id == student.user_id)
+    )
+    user = user_result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=404, detail="Linked user not found")
+
+    user.is_active = is_active
+    await db.commit()
+    return {
+        "student_id": student.id,
+        "user_id": user.id,
+        "is_active": user.is_active,
     }
