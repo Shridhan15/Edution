@@ -6,12 +6,14 @@ import StudentHeader from "../components/student/StudentHeader";
 import StudentContactCard from "../components/student/StudentContactCard";
 import StudentTimeline from "../components/student/StudentTimeline";
 import EditStudentModal from "../components/student/EditStudentModal";
+import EnablePortalModal from "../components/student/EnablePortalModal";
 
 export default function StudentProfile() {
   const { studentId } = useParams();
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
 
-  const { data: student, isLoading, error } = useStudent(studentId);
+  const { data: student, isLoading, error, refetch } = useStudent(studentId);
   const { data: classes = [] } = useClasses();
 
   if (isLoading)
@@ -23,12 +25,28 @@ export default function StudentProfile() {
 
   return (
     <div className="p-8 space-y-6">
-      <Link
-        to="/students"
-        className="text-sm text-blue-500 hover:underline inline-flex items-center gap-1"
-      >
-        &larr; Back to Students
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link
+          to="/students"
+          className="text-sm text-blue-500 hover:underline inline-flex items-center gap-1"
+        >
+          &larr; Back to Students
+        </Link>
+
+        {student.user_id ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 border border-green-200 px-3 py-1 text-xs font-medium text-green-700">
+            <span className="h-2 w-2 rounded-full bg-green-500" />
+            Portal Active
+          </span>
+        ) : (
+          <button
+            onClick={() => setIsPortalModalOpen(true)}
+            className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 transition"
+          >
+            Enable Portal Access
+          </button>
+        )}
+      </div>
 
       <StudentHeader
         student={student}
@@ -49,6 +67,13 @@ export default function StudentProfile() {
         isOpen={isEditOpen}
         onClose={() => setIsEditOpen(false)}
         student={student}
+      />
+
+      <EnablePortalModal
+        isOpen={isPortalModalOpen}
+        onClose={() => setIsPortalModalOpen(false)}
+        student={student}
+        onSuccess={refetch}
       />
     </div>
   );
